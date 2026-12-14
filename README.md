@@ -1,0 +1,1 @@
+# rose-global-daniel
