@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>רוז גלובל — מערכת ניהול</title>
+<title>דניאל — מערכת ניהול</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -273,7 +273,7 @@ textarea { resize: vertical; min-height: 70px; }
   // Save all data to Firestore
   window.saveToCloud = async function(data) {
     try {
-      await setDoc(doc(db, 'rose-global', 'main'), data);
+      await setDoc(doc(db, 'daniel', 'main'), data);
       showSaveIndicator('☁️ נשמר בענן');
     } catch(e) {
       console.error('Cloud save failed:', e);
@@ -284,7 +284,7 @@ textarea { resize: vertical; min-height: 70px; }
   // Load data from Firestore
   window.loadFromCloud = async function() {
     try {
-      const snap = await getDoc(doc(db, 'rose-global', 'main'));
+      const snap = await getDoc(doc(db, 'daniel', 'main'));
       if (snap.exists()) {
         return snap.data();
       }
@@ -297,7 +297,7 @@ textarea { resize: vertical; min-height: 70px; }
 
   // Real-time listener — updates all clients when data changes
   window.startCloudSync = function(onUpdate) {
-    return onSnapshot(doc(db, 'rose-global', 'main'), (snap) => {
+    return onSnapshot(doc(db, 'daniel', 'main'), (snap) => {
       if (snap.exists() && !window._isSaving) {
         onUpdate(snap.data());
       }
@@ -314,8 +314,8 @@ textarea { resize: vertical; min-height: 70px; }
 <nav class="sidebar">
   <div>
   <div class="logo">
-    <div class="logo-name">🌹 רוז גלובל</div>
-    <div class="logo-sub">שירותי קרקע</div>
+    <div class="logo-name">🏢 דניאל</div>
+    <div class="logo-sub">ניהול נכסים</div>
   </div>
   <div class="nav-item active" onclick="nav('dashboard',this)"><span class="nav-icon">📊</span> דשבורד</div>
   <div class="nav-item" onclick="nav('tenants',this)"><span class="nav-icon">🏠</span> דיירים וחדרים</div>
@@ -323,12 +323,8 @@ textarea { resize: vertical; min-height: 70px; }
   <div class="nav-item" onclick="nav('billing',this)"><span class="nav-icon">💳</span> חשבוניות</div>
   <div class="nav-item" onclick="nav('invoicetrack',this)"><span class="nav-icon">📑</span> מעקב חשבוניות <span class="nav-badge" id="invtrack-badge" style="background:#f59e0b">0</span></div>
   <div class="nav-item" onclick="nav('tasks',this)" id="nav-tasks"><span class="nav-icon">🔧</span> תקלות ותפעול <span class="nav-badge" id="tasks-badge">0</span></div>
-  <div class="nav-item" onclick="nav('expenses',this)"><span class="nav-icon">📋</span> הוצאות יועד</div>
   <div class="nav-item" onclick="nav('clients',this)"><span class="nav-icon">👥</span> לקוחות</div>
-  <div class="nav-item" onclick="nav('history',this)"><span class="nav-icon">📈</span> רווח והפסד</div>
   <div class="nav-item" onclick="nav('brokerage',this)"><span class="nav-icon">🤝</span> תיווך</div>
-  <div class="nav-item" onclick="nav('leads',this)"><span class="nav-icon">🎯</span> לידים <span class="nav-badge" id="leads-badge" style="background:#f59e0b">0</span></div>
-  <div class="nav-item" onclick="nav('maxstock',this)"><span class="nav-icon">🏪</span> מקס סטוק</div>
   </div>
   <div style="margin-top:auto;padding:16px 20px;border-top:1px solid var(--border)">
     <div style="font-size:11px;color:var(--text3);margin-bottom:8px">נתונים מסונכרנים בענן ☁️</div>
@@ -347,12 +343,8 @@ textarea { resize: vertical; min-height: 70px; }
   <div class="nav-item" onclick="nav('billing',this)">💳 חשבוניות</div>
   <div class="nav-item" onclick="nav('invoicetrack',this)">📑 מעקב</div>
   <div class="nav-item" onclick="nav('tasks',this)">🔧 תקלות</div>
-  <div class="nav-item" onclick="nav('expenses',this)">📋 הוצאות יועד</div>
   <div class="nav-item" onclick="nav('clients',this)">👥 לקוחות</div>
-  <div class="nav-item" onclick="nav('history',this)">📈 רווח והפסד</div>
   <div class="nav-item" onclick="nav('brokerage',this)">🤝 תיווך</div>
-  <div class="nav-item" onclick="nav('leads',this)">🎯 לידים</div>
-  <div class="nav-item" onclick="nav('maxstock',this)">🏪 מקס</div>
 </div>
 
 <!-- DASHBOARD -->
@@ -419,10 +411,7 @@ textarea { resize: vertical; min-height: 70px; }
   <div class="page-sub">מצב עדכני לפי נכס</div>
   <div class="tab-row" id="tenant-tabs">
     <button class="tab active" data-idx="0" onclick="selectTab(this)">לבנדה 32</button>
-    <button class="tab" data-idx="1" onclick="selectTab(this)">עזאי 38</button>
-    <button class="tab" data-idx="2" onclick="selectTab(this)">נתן הנביא 42</button>
-    <button class="tab" data-idx="3" onclick="selectTab(this)">הירקון 41 ב&quot;ב</button>
-    <button class="tab" data-idx="4" onclick="selectTab(this)">חיים בר לב 104</button>
+    <button class="tab" data-idx="1" onclick="selectTab(this)">הירקון 41 ב&quot;ב</button>
   </div>
   <div id="tenant-metrics"></div>
   <div id="tenant-map"></div>
@@ -435,7 +424,7 @@ textarea { resize: vertical; min-height: 70px; }
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
       <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">נכס</label>
         <select id="ar-prop" onchange="arUpdateFloors()" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
-          <option>לבנדה 32</option><option>עזאי 38</option><option>נתן הנביא 42</option><option>הירקון 41 ב&quot;ב</option><option>חיים בר לב 104</option>
+          <option>לבנדה 32</option><option>הירקון 41 ב&quot;ב</option>
         </select></div>
       <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">קומה</label>
         <select id="ar-floor" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
@@ -478,7 +467,7 @@ textarea { resize: vertical; min-height: 70px; }
     <div class="card-title">רשום תנועה חדשה</div>
     <div class="form-grid four">
       <div class="form-group"><label>סוג</label><select id="mv-type" onchange="updateProrata()"><option value="entry">כניסה</option><option value="exit">יציאה</option></select></div>
-      <div class="form-group"><label>נכס</label><select id="mv-prop"><option>לבנדה 32</option><option>עזאי 38</option><option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option><option>חיים בר לב 104</option></select></div>
+      <div class="form-group"><label>נכס</label><select id="mv-prop"><option>לבנדה 32</option><option>הירקון 41 ב"ב</option></select></div>
       <div class="form-group"><label>קומה</label><select id="mv-floor"><option>1</option><option>2</option><option>3</option></select></div>
       <div class="form-group"><label>חדר</label><input type="number" id="mv-room" placeholder="מספר חדר" min="1" oninput="updateProrata()"></div>
     </div>
@@ -494,7 +483,7 @@ textarea { resize: vertical; min-height: 70px; }
   <div class="section-header">
     <div class="section-title">יומן תנועות</div>
     <div style="display:flex;gap:8px">
-      <select id="mv-filter-prop" onchange="renderMovements()" style="width:auto;font-size:12px"><option value="">כל הנכסים</option><option>לבנדה 32</option><option>הירקון 41 ב"ב</option><option>עזאי 38</option><option>נתן הנביא 42</option></select>
+      <select id="mv-filter-prop" onchange="renderMovements()" style="width:auto;font-size:12px"><option value="">כל הנכסים</option><option>לבנדה 32</option><option>הירקון 41 ב"ב</option></select>
       <select id="mv-filter-type" onchange="renderMovements()" style="width:auto;font-size:12px"><option value="">הכל</option><option value="entry">כניסות</option><option value="exit">יציאות</option></select>
     <select id="mv-filter-month" onchange="renderMovements()" style="width:auto;font-size:12px">
       <option value="">כל החודשים</option>
@@ -531,9 +520,9 @@ textarea { resize: vertical; min-height: 70px; }
       <option value="">כל הנכסים</option>
       <option>לבנדה 32</option>
       <option>הירקון 41 ב"ב</option>
-      <option>עזאי 38</option>
-      <option>נתן הנביא 42</option>
-      <option>חיים בר לב 104</option>
+      
+      
+      
       <option value="קורל_תיווך">קורל — תיווך</option>
     </select>
     <select id="bill-client" onchange="renderBilling()" style="width:auto">
@@ -565,9 +554,9 @@ textarea { resize: vertical; min-height: 70px; }
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <select id="visit-filter-prop" onchange="renderVisits()" style="width:auto;font-size:13px">
           <option value="">כל הנכסים</option>
-          <option>לבנדה 32</option><option>עזאי 38</option>
-          <option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option>
-          <option>חיים בר לב 104</option>
+          <option>לבנדה 32</option>
+          <option>הירקון 41 ב"ב</option>
+          
         </select>
         <select id="visit-filter-who" onchange="renderVisits()" style="width:auto;font-size:13px">
           <option value="">כולם</option>
@@ -588,9 +577,9 @@ textarea { resize: vertical; min-height: 70px; }
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <select id="tb-filter-prop" onchange="renderTasksBoard()" style="width:auto;font-size:13px">
           <option value="">כל הנכסים</option>
-          <option>לבנדה 32</option><option>עזאי 38</option>
-          <option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option>
-          <option>חיים בר לב 104</option><option>כללי</option>
+          <option>לבנדה 32</option>
+          <option>הירקון 41 ב"ב</option>
+          <option>כללי</option>
         </select>
         <select id="tb-filter-who" onchange="renderTasksBoard()" style="width:auto;font-size:13px">
           <option value="">כולם</option>
@@ -621,9 +610,9 @@ textarea { resize: vertical; min-height: 70px; }
         <div class="form-group"><label>נכס</label>
           <select id="report-prop" onchange="previewReport()">
             <option value="">בחר נכס...</option>
-            <option>לבנדה 32</option><option>עזאי 38</option>
-            <option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option>
-            <option>חיים בר לב 104</option>
+            <option>לבנדה 32</option>
+            <option>הירקון 41 ב"ב</option>
+            
           </select></div>
         <div class="form-group"><label>קומה/חדר (אופציונלי)</label>
           <input id="report-room" placeholder="למשל: קומה 2 חדר 5"></div>
@@ -649,9 +638,9 @@ textarea { resize: vertical; min-height: 70px; }
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
       <div class="form-group"><label>נכס *</label>
         <select id="vm-prop">
-          <option>לבנדה 32</option><option>עזאי 38</option>
-          <option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option>
-          <option>חיים בר לב 104</option>
+          <option>לבנדה 32</option>
+          <option>הירקון 41 ב"ב</option>
+          
         </select></div>
       <div class="form-group"><label>מי ביקר *</label>
         <select id="vm-who">
@@ -730,9 +719,9 @@ textarea { resize: vertical; min-height: 70px; }
 
       <div class="form-group"><label>נכס *</label>
         <select id="otm-prop">
-          <option>כללי</option><option>לבנדה 32</option><option>עזאי 38</option>
-          <option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option>
-          <option>חיים בר לב 104</option>
+          <option>כללי</option><option>לבנדה 32</option>
+          <option>הירקון 41 ב"ב</option>
+          
         </select></div>
 
       <div class="form-group"><label>קומה / חדר</label>
@@ -778,8 +767,8 @@ textarea { resize: vertical; min-height: 70px; }
       </select>
       <select id="exp-filter-prop" onchange="renderExpenses()" style="width:auto;font-size:13px">
         <option value="">כל הנכסים</option>
-        <option>כללי</option><option>לבנדה 32</option><option>עזאי 38</option>
-        <option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option><option>חיים בר לב 104</option>
+        <option>כללי</option><option>לבנדה 32</option>
+        <option>הירקון 41 ב"ב</option>
       </select>
     </div>
     <button class="btn btn-primary btn-sm" onclick="toggleExpForm()">+ הוצאה</button>
@@ -787,7 +776,7 @@ textarea { resize: vertical; min-height: 70px; }
   <div id="exp-add-form" style="display:none" class="card" style="margin-bottom:16px">
     <div class="card-title">הוצאה חדשה</div>
     <div class="form-grid three">
-      <div class="form-group"><label>נכס</label><select id="ef-prop"><option>כללי</option><option>לבנדה 32</option><option>עזאי 38</option><option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option><option>חיים בר לב 104</option></select></div>
+      <div class="form-group"><label>נכס</label><select id="ef-prop"><option>כללי</option><option>לבנדה 32</option><option>הירקון 41 ב"ב</option></select></div>
       <div class="form-group"><label>תאריך</label><input type="date" id="ef-date"></div>
       <div class="form-group"><label>סכום כולל מע"מ</label><input type="number" id="ef-total" placeholder="0"></div>
     </div>
@@ -906,7 +895,7 @@ textarea { resize: vertical; min-height: 70px; }
 </div>
 <!-- AI ADVISOR -->
 <div id="page-ai" class="page">
-  <div class="page-title">יועץ AI — רוז גלובל</div>
+  <div class="page-title">יועץ AI — דניאל</div>
   <div class="page-sub">ניתוח חכם של העסק והמלצות לרווחיות</div>
 
   <!-- Auto analysis button -->
@@ -980,8 +969,8 @@ textarea { resize: vertical; min-height: 70px; }
         <label style="font-size:11px;color:var(--text3)">סינון לפי נכס</label>
         <select id="props-filter-prop" onchange="renderPropsSheet()" style="width:auto;font-size:13px">
           <option value="">כל הנכסים</option>
-          <option>לבנדה 32</option><option>עזאי 38</option>
-          <option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option>
+          <option>לבנדה 32</option>
+          <option>הירקון 41 ב"ב</option>
         </select>
       </div>
     </div>
@@ -1027,9 +1016,9 @@ textarea { resize: vertical; min-height: 70px; }
         <label style="font-size:11px;color:var(--text3)">סינון נכס</label>
         <select id="entry-filter-prop" onchange="renderHistEntryTable()" style="width:auto;font-size:13px">
           <option value="">כל הנכסים</option>
-          <option>לבנדה 32</option><option>עזאי 38</option>
-          <option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option>
-          <option>חיים בר לב 104</option>
+          <option>לבנדה 32</option>
+          <option>הירקון 41 ב"ב</option>
+          
         </select>
       </div>
       <div class="form-group" style="margin:0">
@@ -1082,8 +1071,8 @@ textarea { resize: vertical; min-height: 70px; }
     <div class="form-grid three" style="margin:10px 0">
       <div class="form-group"><label>נכס</label>
         <select id="me-prop" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
-          <option value="כללי">כללי</option><option value="לבנדה 32">לבנדה 32</option><option value="עזאי 38">עזאי 38</option>
-          <option value="נתן הנביא 42">נתן הנביא 42</option><option value='הירקון 41 ב"ב'>הירקון 41 ב"ב</option><option value="חיים בר לב 104">חיים בר לב 104</option>
+          <option value="כללי">כללי</option><option value="לבנדה 32">לבנדה 32</option>
+          <option value='הירקון 41 ב"ב'>הירקון 41 ב"ב</option>
         </select></div>
       <div class="form-group"><label>אחריות</label>
         <select id="me-owner" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
@@ -1176,9 +1165,9 @@ textarea { resize: vertical; min-height: 70px; }
       </select>
       <select id="lead-filter-prop" onchange="renderLeads()" style="width:auto;font-size:13px">
         <option value="">כל הנכסים</option>
-        <option>לבנדה 32</option><option>עזאי 38</option>
-        <option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option>
-        <option>חיים בר לב 104</option><option>כל נכס</option>
+        <option>לבנדה 32</option>
+        <option>הירקון 41 ב"ב</option>
+        <option>כל נכס</option>
       </select>
     </div>
     <div style="display:flex;gap:8px">
@@ -1215,9 +1204,9 @@ textarea { resize: vertical; min-height: 70px; }
       <div class="form-group"><label>נכס מועדף</label>
         <select id="lead-prop">
           <option value="כל נכס">כל נכס</option>
-          <option>לבנדה 32</option><option>עזאי 38</option>
-          <option>נתן הנביא 42</option><option>הירקון 41 ב"ב</option>
-          <option>חיים בר לב 104</option>
+          <option>לבנדה 32</option>
+          <option>הירקון 41 ב"ב</option>
+          
         </select></div>
     </div>
     <div class="form-grid" style="margin-bottom:10px">
@@ -1389,88 +1378,77 @@ function isPropFixed(prop, month) {
 }
 
 const TENANTS = [
-  {id:1,prop:'לבנדה 32',floor:1,room:1,company:'יער',people:6,from:'2025-11-01',to:null},
-  {id:2,prop:'לבנדה 32',floor:1,room:3,company:'יער',people:6,from:'2025-11-01',to:null},
-  {id:3,prop:'לבנדה 32',floor:1,room:4,company:'יער',people:6,from:'2025-11-01',to:null},
-  {id:4,prop:'לבנדה 32',floor:2,room:1,company:'בינה',people:2,from:'2025-11-01',to:null},
-  {id:5,prop:'לבנדה 32',floor:2,room:3,company:'קורפו',people:3,from:'2025-11-01',to:null},
-  {id:6,prop:'לבנדה 32',floor:2,room:4,company:'משביר יעקב',people:4,from:'2026-01-28',to:null},
-  {id:7,prop:'לבנדה 32',floor:2,room:5,company:'שמרית',people:5,from:'2025-11-01',to:null},
-  {id:8,prop:'לבנדה 32',floor:2,room:6,company:'יער',people:6,from:'2025-11-01',to:null},
-  {id:9,prop:'לבנדה 32',floor:2,room:7,company:'יער',people:6,from:'2025-11-01',to:null},
-  {id:10,prop:'לבנדה 32',floor:2,room:8,company:'שמרית',people:3,from:'2026-01-31',to:null},
-  {id:11,prop:'לבנדה 32',floor:2,room:9,company:'יער',people:5,from:'2025-11-01',to:null},
-  {id:12,prop:'לבנדה 32',floor:2,room:10,company:'יער',people:6,from:'2025-11-01',to:null},
-  {id:13,prop:'לבנדה 32',floor:2,room:11,company:'בינה',people:6,from:'2025-11-01',to:null},
-  {id:14,prop:'לבנדה 32',floor:2,room:12,company:'יער',people:6,from:'2025-11-01',to:null},
-  {id:15,prop:'לבנדה 32',floor:3,room:2,company:'שיק סין',people:2,from:'2026-01-01',to:null},
-  {id:16,prop:'לבנדה 32',floor:3,room:3,company:'ח.ח.א',people:3,from:'2025-11-01',to:null},
-  {id:17,prop:'לבנדה 32',floor:3,room:5,company:'יער',people:6,from:'2025-11-01',to:null},
-  {id:18,prop:'לבנדה 32',floor:3,room:6,company:'ניו פאוור',people:5,from:'2025-11-01',to:null},
-  {id:19,prop:'לבנדה 32',floor:3,room:7,company:'ניו פאוור',people:8,from:'2026-01-28',to:null},
-  {id:20,prop:'לבנדה 32',floor:3,room:8,company:'ח.ח.א',people:5,from:'2025-11-01',to:null},
-  {id:21,prop:'לבנדה 32',floor:3,room:9,company:'שיק סין',people:5,from:'2025-11-01',to:null},
-  {id:22,prop:'לבנדה 32',floor:3,room:10,company:'יער',people:2,from:'2025-11-01',to:null},
-  {id:23,prop:'לבנדה 32',floor:3,room:11,company:'בינה',people:6,from:'2025-11-01',to:null},
-  {id:24,prop:'לבנדה 32',floor:3,room:13,company:'משביר',people:6,from:'2025-11-01',to:null},
-  {id:25,prop:'הירקון 41 ב"ב',floor:2,room:5,company:'שיק צין',people:3,from:'2026-01-18',to:null},
-  {id:26,prop:'הירקון 41 ב"ב',floor:2,room:6,company:'שמרית',people:2,from:'2026-01-24',to:null},
-  {id:27,prop:'הירקון 41 ב"ב',floor:2,room:7,company:'שמרית',people:4,from:'2026-01-24',to:null},
-  {id:28,prop:'הירקון 41 ב"ב',floor:2,room:10,company:'ח.ח.א',people:5,from:'2026-02-19',to:null},
-  {id:29,prop:'הירקון 41 ב"ב',floor:2,room:11,company:'ניו פאוור',people:8,from:'2026-01-16',to:null},
+  {"people": 6, "to": null, "prop": "לבנדה 32", "floor": 1, "company": "י.ע.ר 2023 עובדים זרים בע", "room": 1, "from": "2025-11-01", "id": 1},
+  {"floor": 1, "people": 2, "to": null, "room": 3, "from": "2025-11-01", "prop": "לבנדה 32", "company": "אגדאדי הנדסה ובניין בע", "id": 2},
+  {"company": "שירות", "people": 0, "floor": 1, "room": 4, "from": "2025-11-01", "id": 3, "prop": "לבנדה 32", "to": null},
+  {"floor": 2, "company": "בינה", "people": 2, "room": 1, "from": "2025-11-01", "to": null, "prop": "לבנדה 32", "id": 4},
+  {"from": "2025-11-01", "room": 3, "id": 5, "company": "קורפו", "floor": 2, "to": null, "prop": "לבנדה 32", "people": 13},
+  {"to": null, "company": "משביר יעקב", "floor": 2, "prop": "לבנדה 32", "people": 4, "id": 6, "from": "2026-01-28", "room": 4},
+  {"floor": 2, "from": "2025-11-01", "room": 5, "id": 7, "people": 5, "prop": "לבנדה 32", "company": "שמרית שרותי עובדים 2023 בע", "to": null},
+  {"company": "י.ע.ר 2023 עובדים זרים בע", "room": 6, "from": "2025-11-01", "id": 8, "floor": 2, "prop": "לבנדה 32", "to": null, "people": 6},
+  {"room": 7, "from": "2025-11-01", "id": 9, "people": 6, "floor": 2, "company": "י.ע.ר 2023 עובדים זרים בע", "to": null, "prop": "לבנדה 32"},
+  {"prop": "לבנדה 32", "to": null, "company": "שמרית שרותי עובדים 2023 בע", "floor": 2, "people": 5, "id": 10, "from": "2026-01-31", "room": 8},
+  {"floor": 2, "to": null, "from": "2025-11-01", "room": 9, "prop": "לבנדה 32", "people": 6, "company": "י.ע.ר 2023 עובדים זרים בע", "id": 11},
+  {"to": null, "company": "י.ע.ר 2023 עובדים זרים בע", "prop": "לבנדה 32", "floor": 2, "people": 2, "from": "2025-11-01", "room": 10, "id": 12},
+  {"prop": "לבנדה 32", "to": null, "people": 6, "company": "י.ע.ר 2023 עובדים זרים בע", "from": "2025-11-01", "room": 11, "id": 13, "floor": 2},
+  {"prop": "לבנדה 32", "to": null, "company": "י.ע.ר 2023 עובדים זרים בע", "floor": 2, "id": 14, "people": 6, "from": "2025-11-01", "room": 12},
+  {"prop": "לבנדה 32", "to": null, "people": 2, "id": 15, "floor": 3, "from": "2026-01-01", "room": 2, "company": "שיק סין 26 בע"},
+  {"prop": "לבנדה 32", "to": null, "floor": 3, "company": "ח.ח.א", "people": 3, "id": 16, "from": "2025-11-01", "room": 3},
+  {"to": null, "floor": 3, "people": 6, "from": "2025-11-01", "room": 5, "prop": "לבנדה 32", "company": "יער", "id": 17},
+  {"to": null, "prop": "לבנדה 32", "company": "ניו פאוור", "floor": 3, "people": 5, "id": 18, "room": 6, "from": "2025-11-01"},
+  {"id": 19, "company": "ניו פאוור", "floor": 3, "prop": "לבנדה 32", "from": "2026-01-28", "room": 7, "people": 8, "to": null},
+  {"prop": "לבנדה 32", "to": null, "company": "ח.ח.א", "floor": 3, "id": 20, "people": 10, "from": "2025-11-01", "room": 8},
+  {"id": 21, "room": 9, "from": "2025-11-01", "floor": 3, "to": null, "prop": "לבנדה 32", "company": "שיק סין", "people": 11},
+  {"room": 10, "from": "2025-11-01", "company": "יער", "to": null, "floor": 3, "prop": "לבנדה 32", "people": 2, "id": 22},
+  {"to": null, "company": "בינה", "from": "2025-11-01", "room": 11, "id": 23, "prop": "לבנדה 32", "floor": 3, "people": 12},
+  {"room": 13, "floor": 3, "from": "2025-11-01", "people": 6, "id": 24, "company": "משביר יעקב בע", "to": null, "prop": "לבנדה 32"},
+  {"id": 25, "floor": 2, "prop": "הירקון 41 ב\"ב", "to": null, "people": 5, "company": "אריאל אינטרנשיונל כוח אדם לבניה בע", "room": 5, "from": "2026-01-18"},
+  {"to": "2026-05-31", "prop": "הירקון 41 ב\"ב", "company": "קורל ב. פרויקטים בע", "from": "2026-01-24", "room": 6, "people": 0, "floor": 2, "id": 26},
+  {"to": null, "prop": "הירקון 41 ב\"ב", "from": "2026-01-24", "id": 27, "room": 7, "people": 4, "floor": 2, "company": "אריאל אינטרנשיונל כוח אדם לבניה בע"},
+  {"prop": "הירקון 41 ב\"ב", "to": null, "floor": 2, "company": "", "people": 4, "from": "2026-02-19", "room": 10, "id": 28},
+  {"people": 0, "prop": "הירקון 41 ב\"ב", "company": "", "id": 29, "floor": 2, "room": 11, "from": "2026-01-16", "to": null},
+  {"floor": 2, "to": null, "from": "2026-05-15", "room": 9, "people": 5, "id": 104, "prop": "הירקון 41 ב\"ב", "company": ""},
+  {"people": 0, "company": "", "prop": "הירקון 41 ב\"ב", "to": null, "floor": 2, "id": 107, "room": 14, "from": "2026-05-15"},
+  {"from": "2026-05-15", "room": 12, "id": 109, "company": "", "floor": 2, "to": null, "prop": "הירקון 41 ב\"ב", "people": 0},
 ];
 
 const ROOM_COSTS = {
   'לבנדה 32': [ {f:1,r:1,c:5350},{f:1,r:3,c:5350},{f:1,r:4,c:5350},{f:1,r:5,c:5350}, {f:2,r:1,c:3600},{f:2,r:3,c:5350},{f:2,r:4,c:5350},{f:2,r:5,c:5350},{f:2,r:6,c:5350},{f:2,r:7,c:5350},{f:2,r:8,c:5350},{f:2,r:9,c:5350},{f:2,r:10,c:5350},{f:2,r:11,c:5350},{f:2,r:12,c:5350}, {f:3,r:2,c:3600},{f:3,r:3,c:5350},{f:3,r:4,c:3000},{f:3,r:5,c:5350},{f:3,r:6,c:5350},{f:3,r:7,c:5350},{f:3,r:8,c:5350},{f:3,r:9,c:5350},{f:3,r:10,c:5350},{f:3,r:11,c:5350},{f:3,r:13,c:5350} ],
   'הירקון 41 ב"ב': [ {f:2,r:5,c:5100},{f:2,r:6,c:5100},{f:2,r:7,c:5100},{f:2,r:10,c:5100},{f:2,r:11,c:5100} ],
-  'חיים בר לב 104': [ {f:1,r:2,c:7000} ]
 };
 
 const MOVEMENTS = [
-  {id:1,type:'entry',prop:'לבנדה 32',floor:2,room:4,company:'משביר יעקב',people:4,date:'2026-01-28',note:''},
-  {id:2,type:'entry',prop:'לבנדה 32',floor:2,room:8,company:'שמרית',people:3,date:'2026-01-31',note:''},
-  {id:3,type:'entry',prop:'הירקון 41 ב"ב',floor:2,room:5,company:'שיק צין',people:3,date:'2026-01-18',note:''},
-  {id:4,type:'entry',prop:'הירקון 41 ב"ב',floor:2,room:10,company:'ח.ח.א',people:5,date:'2026-02-19',note:''},
-  {id:5,type:'entry',prop:'לבנדה 32',floor:2,room:1,company:'בינה',people:1,date:'2026-02-18',note:'תוספת מולדובני'},
+  {"note": "יציאה של פועל 1 ", "floor": 3, "room": 6, "date": "2026-10-09", "prop": "לבנדה 32", "company": "מגיק פאוור בע", "people": 1, "type": "exit", "id": 176},
+  {"floor": 2, "company": "אגדאדי הנדסה ובניין בע", "type": "entry", "id": 174, "prop": "לבנדה 32", "date": "2026-09-29", "room": 3, "people": 2, "note": ""},
+  {"id": 128, "company": "אגדאדי הנדסה ובניין בע", "room": 3, "note": "יקחו בתחילת חודש אוגוסט את חדר 3 קומה 3 ויכניסו לשם עוד 6 איש ", "date": "2026-07-11", "prop": "לבנדה 32", "people": 4, "floor": 2, "type": "entry"},
+  {"date": "2026-07-10", "prop": "לבנדה 32", "people": 4, "id": 126, "type": "exit", "floor": 2, "room": 3, "note": "יציאה של קורפו ", "company": "קורפו בניה בע"},
+  {"company": "מגיק פאוור בע", "floor": 3, "date": "2026-07-10", "prop": "לבנדה 32", "id": 125, "type": "exit", "people": 1, "room": 7, "note": "יציאת פועל 1"},
+  {"id": 124, "prop": "לבנדה 32", "date": "2026-06-28", "people": 6, "type": "entry", "floor": 3, "room": 9, "company": "י.ע.ר 2023 עובדים זרים בע", "note": "כניסה של יער& יציאה של שיק צין"},
+  {"floor": 3, "type": "entry", "date": "2026-06-23", "prop": "לבנדה 32", "id": 123, "company": "י.ע.ר 2023 עובדים זרים בע", "room": 11, "people": 6, "note": "כניסה של פועלי יער"},
+  {"room": 9, "id": 122, "note": "הדירה תהיה ריקה", "people": 5, "company": "שיק סין 26 בע", "prop": "לבנדה 32", "date": "2026-06-27", "type": "exit", "floor": 3},
+  {"room": 7, "note": "יציאת עובד בודד מגיק פאוור מהחדר של ה8 אנשים ", "floor": 3, "id": 121, "company": "מגיק פאוור בע", "prop": "לבנדה 32", "people": 1, "date": "2026-06-16", "type": "exit"},
+  {"people": 4, "note": "כניסת הפועלים מחדר 6 אל חדר 7 ", "company": "קורל ב. פרויקטים בע", "room": 7, "floor": 2, "id": 117, "date": "2026-05-31", "prop": "הירקון 41 ב\"ב", "type": "entry"},
+  {"id": 116, "floor": 2, "prop": "הירקון 41 ב\"ב", "date": "2026-05-31", "type": "exit", "people": 4, "company": "קורל ב. פרויקטים בע", "room": 6, "note": "מעבר אל חדר 7 מחדר 6 אשר נהיה כחדר שירות "},
+  {"company": "שמרית שרותי עובדים 2023 בע", "floor": 2, "type": "exit", "id": 115, "date": "2026-05-30", "prop": "הירקון 41 ב\"ב", "people": 3, "room": 7, "note": ""},
+  {"floor": 3, "type": "entry", "date": "2026-05-21", "prop": "לבנדה 32", "id": 114, "company": "משביר יעקב בע", "room": 8, "people": 5, "note": ""},
+  {"id": 111, "type": "exit", "people": 5, "date": "2026-05-07", "prop": "הירקון 41 ב\"ב", "room": 10, "floor": 2, "note": "", "company": "ח.ח.א"},
+  {"floor": 2, "company": "ויינשטוק זהבי משרד עורכי דין", "type": "entry", "prop": "הירקון 41 ב\"ב", "date": "2026-05-15", "id": 108, "people": 2, "room": 12, "note": "נאפלים"},
+  {"prop": "הירקון 41 ב\"ב", "date": "2026-05-15", "id": 106, "type": "entry", "company": "ויינשטוק זהבי משרד עורכי דין", "floor": 2, "people": 6, "room": 14, "note": "נאפלים"},
+  {"company": "ויינשטוק זהבי משרד עורכי דין", "floor": 2, "date": "2026-05-15", "prop": "הירקון 41 ב\"ב", "type": "entry", "id": 105, "people": 6, "room": 10, "note": "נאפלים"},
+  {"note": "נאפלים", "room": 9, "floor": 2, "date": "2026-05-15", "prop": "הירקון 41 ב\"ב", "company": "ויינשטוק זהבי משרד עורכי דין", "people": 6, "type": "entry", "id": 103},
+  {"id": 102, "room": 11, "people": 6, "note": "נאפלים", "prop": "הירקון 41 ב\"ב", "date": "2026-05-08", "floor": 2, "company": "ויינשטוק זהבי משרד עורכי דין", "type": "entry"},
+  {"date": "2026-01-28", "prop": "לבנדה 32", "floor": 2, "type": "entry", "company": "משביר יעקב", "people": 4, "id": 1, "note": "", "room": 4},
+  {"floor": 2, "people": 3, "type": "entry", "company": "שמרית", "date": "2026-01-31", "prop": "לבנדה 32", "id": 2, "room": 8, "note": ""},
+  {"room": 5, "id": 3, "people": 3, "note": "", "floor": 2, "company": "שיק צין", "type": "entry", "prop": "הירקון 41 ב\"ב", "date": "2026-01-18"},
+  {"note": "", "people": 5, "room": 10, "company": "ח.ח.א", "date": "2026-02-19", "prop": "הירקון 41 ב\"ב", "type": "entry", "id": 4, "floor": 2},
+  {"prop": "לבנדה 32", "date": "2026-02-18", "people": 1, "type": "entry", "company": "בינה", "floor": 2, "id": 5, "note": "תוספת מולדובני", "room": 1},
 ];
 
-const TASKS = [
-  {id:1,prop:'לבנדה 32',desc:'נזילת מים מהמזגן + אריח שבור בחדר הרחצה — חדר 1 קומה 1',priority:'urgent',done:false,opener:'צביקה'},
-  {id:2,prop:'לבנדה 32',desc:'נזילה מניקוז הכיור + אריח שבור — חדר 3 קומה 1',priority:'urgent',done:false,opener:'צביקה'},
-  {id:3,prop:'לבנדה 32',desc:'נזילת מים מהמזגן, מזגן לא מקרר — חדר 4 קומה 1',priority:'urgent',done:false,opener:'יועד'},
-  {id:4,prop:'לבנדה 32',desc:'מזגן לא עובד — חדר 7 קומה 2',priority:'normal',done:false,opener:'צביקה'},
-  {id:5,prop:'לבנדה 32',desc:'מזגן לא מקרר + נוזל — חדרים 9, 10, 11 קומה 2',priority:'normal',done:false,opener:''},
-  {id:6,prop:'לבנדה 32',desc:'נזילת מים בשירותים — חדר 12 קומה 2',priority:'normal',done:false,opener:''},
-  {id:7,prop:'לבנדה 32',desc:'לקחת צילומי דרכון ואישורי עבודה מכל מי שגר בנכס',priority:'urgent',done:false,opener:'צביקה'},
-  {id:8,prop:'לבנדה 32',desc:'ללכת לתאגיד המים ולשנות כמות אנשים בנכס',priority:'normal',done:false,opener:'צביקה'},
-  {id:9,prop:'לבנדה 32',desc:'גג לא מנקז בצורה טובה',priority:'low',done:false,opener:''},
-  {id:10,prop:'לבנדה 32',desc:'לבדוק חיסכון בחשמל',priority:'low',done:false,opener:'צביקה'},
-  {id:11,prop:'עזאי 38',desc:'גג לא מנקז, בדיקת תקינות מזגנים, נזילה מצינור חדר מרתף ימיני',priority:'urgent',done:false,opener:'יועד'},
-  {id:12,prop:'עזאי 38',desc:'קניית מספרים והדבקה על הדלתות + ציון חדרי מטבח',priority:'normal',done:false,opener:'יועד'},
-  {id:13,prop:'עזאי 38',desc:'לקחת צילומי דרכון ואישורי עבודה מכל מי שגר בנכס',priority:'urgent',done:false,opener:'צביקה'},
-  {id:14,prop:'עזאי 38',desc:'ללכת לתאגיד המים ולשנות כמות אנשים בנכס',priority:'normal',done:false,opener:'צביקה'},
-  {id:15,prop:'עזאי 38',desc:'לבדוק חיסכון בחשמל',priority:'low',done:false,opener:'צביקה'},
-  {id:16,prop:'נתן הנביא 42',desc:'מעקה מדרגות בין חדר 9-10 — לתקן (בטיחות!)',priority:'urgent',done:false,opener:'יועד'},
-  {id:17,prop:'נתן הנביא 42',desc:'החלפת לשונית בדלת כניסה ראשית למתחם',priority:'normal',done:false,opener:'יועד'},
-  {id:18,prop:'נתן הנביא 42',desc:'חדר 8 — מקרר לא עובד, להזמין חדש 500 ליטר',priority:'urgent',done:false,opener:'רועי'},
-  {id:19,prop:'הירקון 41 ב"ב',desc:'חדר 14 — דרוש שיפוץ, אין ניקוז ואין איטום נגד מים',priority:'urgent',done:false,opener:''},
-];
+const TASKS = [];
 
-const EXPENSES = [
-  {id:1,prop:'כללי',date:'2025-12-08',total:169.90,desc:'ציוד כללי',invoice:'4002002615'},
-  {id:2,prop:'כללי',date:'2026-01-01',total:815,desc:'תשלום שונות',invoice:'264019554'},
-  {id:3,prop:'לבנדה 32',date:'2026-01-07',total:383,desc:'שיפוץ',invoice:'13919'},
-  {id:4,prop:'לבנדה 32',date:'2026-01-14',total:6500,desc:'ציוד ורהיטים',invoice:'977'},
-  {id:5,prop:'כללי',date:'2026-02-03',total:1577.5,desc:'אחזקה כללית',invoice:'266018062'},
-  {id:6,prop:'הירקון 41 ב"ב',date:'2026-02-02',total:550,desc:'ניקוי',invoice:'מזומן'},
-  {id:7,prop:'לבנדה 32',date:'2026-02-03',total:450,desc:'שיפוץ חדר 1 קומה 2',invoice:'מזומן'},
-  {id:8,prop:'לבנדה 32',date:'2026-02-11',total:2200,desc:'תיקונים שונים',invoice:'26502896'},
-  {id:9,prop:'כללי',date:'2026-03-09',total:5000,desc:'טיפול+ביטוח+טסט לטוסטוס',invoice:'מזומן'},
-  {id:10,prop:'חיים בר לב 104',date:'2026-03-16',total:7000,desc:'דמי תיווך — חודש ראשון',invoice:''},
-  {id:11,prop:'חיים בר לב 104',date:'2026-03-16',total:7000,desc:'צ׳ק ביטחון',invoice:'ביטחון'},
-];
+const EXPENSES = [];
 
-let nextId = 100;
+let nextId = 200;
 let taskFilter = 'all';
 let currentTenantProp = 'לבנדה 32';
 
@@ -1487,11 +1465,8 @@ function getRoomCost(prop, floor, room) {
 
 // עלויות שכירות מוסכמות עם בעל הבית (עודכן אפריל 2026)
 const PROP_RENT_OVERRIDE = {
-  'לבנדה 32': 126000,  // הסכם חדש מאפריל 2026
-  'הירקון 41 ב"ב': 31525,  // שכירות לבעל הבית
-  'חיים בר לב 104': 7000,  // שכירות לבעל הבית
-  'עזאי 38': 18000,         // שכירות לבעל הבית
-  'נתן הנביא 42': 39000,    // שכירות לבעל הבית
+  'לבנדה 32': 126000,
+  'הירקון 41 ב"ב': 31525,
 };
 
 function getPropCost(prop) {
@@ -1691,7 +1666,7 @@ function getPropPL(prop, month) {
 }
 
 function getTotalPL(month) {
-  const props = ['לבנדה 32','עזאי 38','נתן הנביא 42','הירקון 41 ב"ב','חיים בר לב 104'];
+  const props = ['לבנדה 32','הירקון 41 ב"ב'];
   let totalIncome=0, totalRent=0, totalUtil=0, hasEstimates=false;
   props.forEach(p => {
     const pl = getPropPL(p, month);
@@ -1712,7 +1687,7 @@ function renderDashboard() {
   const now = new Date();
   const month = getCurrentMonth();
 
-  document.getElementById('dash-greeting').textContent = getGreeting() + ' — רוז גלובל';
+  document.getElementById('dash-greeting').textContent = getGreeting() + ' — דניאל';
   document.getElementById('dash-date').textContent = now.toLocaleDateString('he-IL',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   document.getElementById('dash-quote').textContent = getDailyQuote();
 
@@ -1723,17 +1698,14 @@ function renderDashboard() {
   const totalIncome = pl.totalIncome + getBrokerageTotal(month);
   document.getElementById('dash-metrics').innerHTML = `
     <div class="metric"><div class="metric-label">סה"כ הכנסות</div><div class="metric-value green">${fmt(totalIncome)} ₪</div><div class="metric-sub">${totalPeople} דיירים + תיווך</div></div>
-    <div class="metric"><div class="metric-label">הוצאות שכירות</div><div class="metric-value red">${fmt(pl.totalRent)} ₪</div><div class="metric-sub">5 נכסים</div></div>
+    <div class="metric"><div class="metric-label">הוצאות שכירות</div><div class="metric-value red">${fmt(pl.totalRent)} ₪</div><div class="metric-sub">2 נכסים</div></div>
     <div class="metric"><div class="metric-label">חשמל/מים/ארנונה</div><div class="metric-value red">${fmt(pl.totalUtil)} ₪</div><div class="metric-sub">${pl.hasEstimates?'<span style="color:var(--amber)">כולל הערכה</span>':'נתוני אמת'}</div></div>
     <div class="metric"><div class="metric-label">רווח גולמי</div><div class="metric-value ${pl.grossProfit>=0?'green':'red'}">${fmt(pl.grossProfit)} ₪</div></div>
-    <div class="metric"><div class="metric-label">הוצאות כלליות</div><div class="metric-value red">${fmt(pl.general)} ₪</div><div class="metric-sub">יועד+עו"ד+הנח"ש</div></div>
-    <div class="metric"><div class="metric-label">הוצאות יועד בשטח</div><div class="metric-value red">${fmt(pl.yoadExp)} ₪</div><div class="metric-sub">${EXPENSES.filter(e=>e.date&&e.date.startsWith(month)).length} פריטים</div></div>
-    <div class="metric"><div class="metric-label">רווח נקי</div><div class="metric-value ${pl.netProfit>=0?'green':'red'}">${fmt(pl.netProfit)} ₪</div><div class="metric-sub">${pl.hasEstimates?'<span style="color:var(--amber)">כולל הערכות</span>':'נתוני אמת'}</div></div>
     <div class="metric"><div class="metric-label">תקלות פתוחות</div><div class="metric-value ${openTasks>5?'red':'amber'}">${openTasks}</div><div class="metric-sub">${TASKS.filter(t=>!t.done&&t.priority==='urgent').length} דחופות</div></div>
   `;
 
   // Props cards
-  const props = ['לבנדה 32','עזאי 38','נתן הנביא 42','הירקון 41 ב"ב','חיים בר לב 104'];
+  const props = ['לבנדה 32','הירקון 41 ב"ב'];
   document.getElementById('dash-props').innerHTML = props.map(p => {
     const ppL = getPropPL(p, month);
     const isFixed = !!FIXED_COSTS[p];
@@ -1836,114 +1808,12 @@ function renderDashboard() {
 
 
 // ============ TENANTS ============
-const PROP_NAMES = ['לבנדה 32','עזאי 38','נתן הנביא 42','הירקון 41 ב"ב','חיים בר לב 104'];
+const PROP_NAMES = ['לבנדה 32','הירקון 41 ב"ב'];
 
 // Map data for all 4 properties
 const MAP_DATA = {
-  'לבנדה 32': {
-    floors: {
-      1: [
-        {r:1,company:'יער',people:6,price:1280,cost:5350,note:''},
-        {r:2,company:'',people:0,price:1250,cost:0,note:''},
-        {r:3,company:'יער',people:6,price:1280,cost:5350,note:''},
-        {r:4,company:'יער',people:6,price:1280,cost:5350,note:''},
-        {r:5,company:'שירות',people:0,price:0,cost:3600,note:'חדר שירות — יער'},
-      ],
-      2: [
-        {r:1,company:'בינה',people:2,price:1250,cost:3600,note:''},
-        {r:2,company:'',people:0,price:1250,cost:0,note:''},
-        {r:3,company:'קורפו',people:3,price:1250,cost:5350,note:''},
-        {r:4,company:'משביר יעקב',people:4,price:1250,cost:5350,note:''},
-        {r:5,company:'שמרית',people:5,price:1250,cost:5350,note:''},
-        {r:6,company:'יער',people:6,price:1280,cost:5350,note:''},
-        {r:7,company:'יער',people:6,price:1280,cost:5350,note:''},
-        {r:8,company:'שמרית',people:3,price:1250,cost:5350,note:''},
-        {r:9,company:'יער',people:5,price:1280,cost:5350,note:''},
-        {r:10,company:'יער',people:6,price:1280,cost:5350,note:''},
-        {r:11,company:'בינה',people:6,price:1250,cost:5350,note:''},
-        {r:12,company:'יער',people:6,price:1280,cost:5350,note:''},
-      ],
-      3: [
-        {r:1,company:'',people:0,price:1250,cost:5350,note:''},
-        {r:2,company:'שיק סין',people:2,price:1250,cost:3600,note:''},
-        {r:3,company:'ח.ח.א',people:3,price:1250,cost:5350,note:''},
-        {r:4,company:'',people:0,price:1250,cost:3000,note:''},
-        {r:5,company:'יער',people:6,price:1280,cost:5350,note:''},
-        {r:6,company:'ניו פאוור',people:5,price:1250,cost:5350,note:''},
-        {r:7,company:'ניו פאוור',people:8,price:1250,cost:5350,note:''},
-        {r:8,company:'ח.ח.א',people:5,price:1250,cost:5350,note:''},
-        {r:9,company:'שיק סין',people:5,price:1250,cost:5350,note:''},
-        {r:10,company:'יער',people:2,price:1280,cost:5350,note:''},
-        {r:11,company:'בינה',people:6,price:1250,cost:5350,note:''},
-        {r:13,company:'משביר',people:6,price:1250,cost:5350,note:''},
-      ]
-    }
-  },
-  'עזאי 38': {
-    floors: {
-      '-1': [
-        {r:1,company:'יער',people:1,price:0,cost:0,note:'מרתף ימני'},
-        {r:2,company:'',people:0,price:0,cost:0,note:'מרתף אמצעי — מטבח'},
-        {r:3,company:'יער',people:3,price:0,cost:0,note:'מרתף שמאלי'},
-      ],
-      1: [
-        {r:1,company:'יער',people:6,price:0,cost:0,note:'פיקס פרייס'},
-      ],
-      2: [
-        {r:1,company:'יער',people:5,price:0,cost:0,note:'פיקס פרייס'},
-      ],
-      3: [
-        {r:1,company:'יער',people:6,price:0,cost:0,note:'פיקס פרייס'},
-      ],
-      4: [
-        {r:1,company:'',people:0,price:0,cost:0,note:'גג'},
-      ],
-    }
-  },
-  'נתן הנביא 42': {
-    floors: {
-      1: [
-        {r:1,company:'תאגיד',people:4,price:0,cost:0,note:'פיקס פרייס'},
-        {r:2,company:'תאגיד',people:6,price:0,cost:0,note:'פיקס פרייס'},
-        {r:3,company:'תאגיד',people:4,price:0,cost:0,note:'פיקס פרייס'},
-        {r:4,company:'תאגיד',people:6,price:0,cost:0,note:'פיקס פרייס'},
-        {r:5,company:'תאגיד',people:6,price:0,cost:0,note:'פיקס פרייס'},
-        {r:6,company:'תאגיד',people:6,price:0,cost:0,note:'פיקס פרייס'},
-        {r:7,company:'גייקוב',people:0,price:0,cost:0,note:'מנהל מתחם'},
-        {r:8,company:'תאגיד',people:5,price:0,cost:0,note:'פיקס פרייס'},
-        {r:9,company:'תאגיד',people:5,price:0,cost:0,note:'פיקס פרייס'},
-        {r:10,company:'תאגיד',people:1,price:0,cost:0,note:'מפסידים — צריך עוד אנשים'},
-        {r:11,company:'תאגיד',people:4,price:0,cost:0,note:'פיקס פרייס'},
-        {r:12,company:'תאגיד',people:6,price:0,cost:0,note:'פיקס פרייס'},
-        {r:13,company:'ששי',people:1,price:0,cost:0,note:'מנהל מתחם'},
-        {r:14,company:'תאגיד',people:3,price:0,cost:0,note:'פיקס פרייס'},
-        {r:15,company:'תאגיד',people:2,price:0,cost:0,note:'פיקס פרייס'},
-        {r:16,company:'תאגיד',people:6,price:0,cost:0,note:'ארון קטן להשלים'},
-        {r:17,company:'תאגיד',people:6,price:0,cost:0,note:'ארון קטן להשלים'},
-      ]
-    }
-  },
-  'הירקון 41 ב"ב': {
-    floors: {
-      2: [
-        {r:5,company:'שיק צין',people:3,price:1250,cost:5100,note:''},
-        {r:6,company:'שמרית',people:2,price:1250,cost:5100,note:''},
-        {r:7,company:'שמרית',people:4,price:1250,cost:5100,note:''},
-        {r:9,company:'',people:0,price:1250,cost:5100,note:''},
-        {r:10,company:'ח.ח.א',people:5,price:1250,cost:5100,note:'מוכן לכניסה'},
-        {r:11,company:'ניו פאוור',people:8,price:1250,cost:5100,note:''},
-        {r:13,company:'',people:0,price:1250,cost:5100,note:''},
-        {r:14,company:'',people:0,price:1250,cost:0,note:'דורש שיפוץ'},
-      ]
-    }
-  },
-  'חיים בר לב 104': {
-    floors: {
-      1: [
-        {r:1,company:'ח.ח.א',people:0,price:0,cost:7000,note:'שכירות חודשית 15,000 ₪'},
-      ]
-    }
-  }
+  "לבנדה 32": {"floors": {"2": [{"cost": 2730, "price": 1600, "company": "בינה עובדים זרים לבניין בע", "r": 1, "people": 2, "note": ""}, {"note": "", "people": 4, "r": 3, "company": "אגדאדי הנדסה ובניין בע", "cost": 5350, "price": 1250}, {"cost": 5350, "people": 5, "company": "אריאל אינטרנשיונל כוח אדם לבניה בע", "price": 1600, "r": 4, "note": "נסגר מחיר פיקס פרייס עבור החדר 8000"}, {"company": "שמרית שרותי עובדים 2023 בע", "r": 5, "people": 5, "note": "", "cost": 5350, "price": 1000}, {"note": "", "r": 6, "company": "י.ע.ר 2023 עובדים זרים בע", "people": 6, "cost": 5350, "price": 1050}, {"r": 7, "company": "י.ע.ר 2023 עובדים זרים בע", "price": 1050, "people": 6, "note": "", "cost": 5350}, {"note": "", "r": 8, "company": "שמרית שרותי עובדים 2023 בע", "people": 5, "price": 1400, "cost": 5350}, {"note": "", "r": 9, "people": 6, "company": "י.ע.ר 2023 עובדים זרים בע", "cost": 5350, "price": 1050}, {"price": 1050, "r": 10, "people": 6, "cost": 5350, "company": "י.ע.ר 2023 עובדים זרים בע", "note": ""}, {"cost": 5350, "company": "י.ע.ר 2023 עובדים זרים בע", "people": 6, "price": 1050, "note": "", "r": 11}, {"people": 6, "note": "", "company": "י.ע.ר 2023 עובדים זרים בע", "r": 12, "cost": 5350, "price": 1050}], "3": [{"r": 2, "note": "", "price": 1550, "cost": 3000, "company": "שיק סין 26 בע", "people": 2}, {"note": "", "price": 1100, "r": 3, "cost": 5350, "company": "י.ע.ר 2023 עובדים זרים בע", "people": 5}, {"people": 0, "cost": 3000, "company": "שירות", "price": 1250, "note": "מטבח", "r": 4}, {"r": 5, "cost": 5350, "price": 1050, "people": 6, "company": "י.ע.ר 2023 עובדים זרים בע", "note": ""}, {"company": "מגיק פאוור בע", "people": 3, "cost": 5350, "r": 6, "price": 1250, "note": ""}, {"note": "", "price": 1250, "r": 7, "cost": 5350, "people": 6, "company": "מגיק פאוור בע"}, {"people": 5, "r": 8, "note": "", "company": "משביר יעקב בע", "cost": 5350, "price": 1200}, {"note": "", "r": 9, "company": "י.ע.ר 2023 עובדים זרים בע", "people": 6, "cost": 5350, "price": 1250}, {"company": "י.ע.ר 2023 עובדים זרים בע", "note": "", "people": 2, "cost": 5350, "price": 1280, "r": 10}, {"company": "י.ע.ר 2023 עובדים זרים בע", "r": 11, "price": 1250, "note": "", "people": 6, "cost": 5350}, {"people": 6, "cost": 5350, "company": "משביר יעקב בע", "price": 1200, "r": 13, "note": ""}], "1": [{"r": 1, "cost": 5350, "price": 1050, "people": 6, "company": "י.ע.ר 2023 עובדים זרים בע", "note": ""}, {"price": 1050, "cost": 5350, "company": "י.ע.ר 2023 עובדים זרים בע", "people": 6, "r": 3, "note": ""}, {"note": "", "price": 1050, "people": 6, "r": 4, "company": "י.ע.ר 2023 עובדים זרים בע", "cost": 5350}, {"r": 5, "cost": 2730, "note": "חדר שירות — יער", "people": 1, "company": "י.ע.ר 2023 עובדים זרים בע", "price": 4840}]}},
+  "הירקון 41 ב\"ב": {"floors": {"2": [{"people": 5, "note": "תאילנדים", "company": "אריאל אינטרנשיונל כוח אדם לבניה בע", "r": 5, "cost": 4322, "price": 1200}, {"note": "חדר שירות ומטבח: 2 מכונות כביסה+מטבח+פינת ישיבה+מחסן ", "price": 1500, "company": "", "r": 6, "cost": 1271, "people": 0}, {"note": "תאילנדים", "r": 7, "people": 4, "cost": 4322, "company": "אריאל אינטרנשיונל כוח אדם לבניה בע", "price": 1375}, {"company": "", "note": "", "people": 5, "cost": 4322, "price": 1250, "r": 9}, {"company": "", "price": 1249, "people": 4, "cost": 4322, "note": "", "r": 10}, {"note": "", "people": 0, "company": "", "cost": 4322, "r": 11, "price": 0}, {"price": 0, "cost": 4322, "company": "", "people": 0, "r": 14, "note": ""}, {"price": 0, "cost": 4322, "people": 0, "r": 12, "company": "", "note": ""}]}},
 };
 
 function selectTab(el) {
@@ -2514,15 +2384,7 @@ function renderBilling(){
     byCompany[grp].total += amount;
   });
 
-  // Add חיים בר לב 104 under ח.ח.א
-  const hblVisible = (!filterProp || filterProp === 'חיים בר לב 104') &&
-                     (!filterClient || filterClient === 'ח.ח.א');
-  if (hblVisible) {
-    const hblIncome = 15000;
-    if (!byCompany['ח.ח.א']) byCompany['ח.ח.א'] = {company:'ח.ח.א', lines:[], total:0, isFixed:false};
-    byCompany['ח.ח.א'].lines.push({label:'חיים בר לב 104 — שכירות חודשית', people:0, d:days, days, amount:hblIncome, isPartial:false});
-    byCompany['ח.ח.א'].total += hblIncome;
-  }
+
 
   // Filter קורל תיווך
   if (filterProp === 'קורל_תיווך') {
@@ -2639,7 +2501,7 @@ function updateTaskBadge(){
 }
 
 function renderTasks(){
-  const props=['לבנדה 32','עזאי 38','נתן הנביא 42','הירקון 41 ב"ב'];
+  const props=['לבנדה 32','הירקון 41 ב"ב'];
   let html='';
   props.forEach(prop=>{
     const propFilter = (document.getElementById('task-prop-filter')||{}).value||'';
@@ -2721,16 +2583,24 @@ function renderExpenses(){
 
 // ============ CLIENTS ============
 const CLIENTS = [
-  {id:1,name:'שיק סין 26 בע"מ',hp:'516880994',shortName:'שיק סין',status:'active',contact:'דור',phone:'054-4993336',email:'office@shick-china.co.il',accName:'עמית',accPhone:'054-8267524',address:'דרך מנחם בגין 144 תל אביב',notes:''},
-  {id:2,name:'מגיק פאוור בע"מ',hp:'516894219',shortName:'מגיק פאוור',status:'active',contact:'מוחמד',phone:'050-4685082',email:'',accName:'מוחמד',accPhone:'052-5675187',address:'כרכום 16 נוף הגליל',notes:''},
-  {id:3,name:'ח.ח.א',hp:'',shortName:'ח.ח.א',status:'active',contact:'שריף',phone:'052-4010591',email:'',accName:'שריף',accPhone:'052-4010591',address:'',notes:''},
-  {id:4,name:'י.ע.ר 2023 עובדים זרים בע"מ',hp:'516879665',shortName:'יער',status:'active',contact:'ולאדי',phone:'052-6338899',email:'office@yar2023.co.il',accName:'בבי',accPhone:'',address:'דוד המלך 1 הרצליה',notes:'יער'},
-  {id:5,name:'שמרית שרותי עובדים 2023 בע"מ',hp:'516892411',shortName:'שמרית',status:'active',contact:'רן',phone:'050-4836300',email:'Avishay@sjob.co.il',accName:'אבי',accPhone:'050-6203569',address:'החירות 14 יבנה',notes:''},
-  {id:6,name:'בינה עובדים זרים לבניין בע"מ',hp:'515373454',shortName:'בינה',status:'active',contact:'מיכה אילוז',phone:'050-569-6988',email:'offic@binamy.co.il',accName:'',accPhone:'',address:'עומרים 9 עומר',notes:''},
-  {id:7,name:'משביר יעקב בע"מ',hp:'516900701',shortName:'משביר יעקב',status:'active',contact:'לירן',phone:'052-390-1196',email:'rafi41088@gmail.com',accName:'',accPhone:'',address:'עומרים 9 עומר',notes:''},
-  {id:8,name:'קורפו בניה בע"מ',hp:'516884863',shortName:'קורפו',status:'active',contact:'איהב',phone:'054-992-2361',email:'',accName:'',accPhone:'',address:'',notes:''},
-  {id:9,name:'שימרון',hp:'',status:'active',contact:'אבי כהן',phone:'050-620-3569',email:'',accName:'',accPhone:'',address:'',notes:''},
-  {id:10,name:'קורל ב. פרויקטים בע"מ',hp:'516184876',status:'active',contact:'לירז',phone:'052-5445551',email:'liraz@koralprojects.com',accName:'לירז',accPhone:'052-5445551',address:'',notes:''},
+  {"phone": "054-4993336", "contact": "דור", "name": "שיק סין 26 בע\"מ", "address": "דרך מנחם בגין 144 תל אביב", "id": 1, "shortName": "שיק סין", "email": "office@shick-china.co.il", "hp": "516880994", "accName": "עמית", "status": "active", "accPhone": "054-8267524", "notes": ""},
+  {"phone": "050-4685082", "name": "מגיק פאוור בע\"מ", "hp": "516894219", "status": "active", "shortName": "מגיק פאוור", "accName": "מוחמד", "accPhone": "052-5675187", "email": "", "address": "כרכום 16 נוף הגליל", "contact": "מוחמד", "id": 2, "notes": ""},
+  {"hp": "", "notes": "", "status": "active", "email": "", "accName": "שריף", "shortName": "ח.ח.א", "name": "ח.ח.א", "address": "", "phone": "052-4010591", "contact": "שריף", "accPhone": "052-4010591", "id": 3},
+  {"status": "active", "id": 4, "accName": "בבי", "accPhone": "", "phone": "052-6338899", "notes": "יער", "address": "דוד המלך 1 הרצליה", "shortName": "יער", "contact": "ולאדי", "hp": "516879665", "email": "office@yar2023.co.il", "name": "י.ע.ר 2023 עובדים זרים בע\"מ"},
+  {"notes": "", "accName": "אבי", "email": "Avishay@sjob.co.il", "id": 5, "shortName": "שמרית", "accPhone": "050-6203569", "hp": "516892411", "contact": "רן", "status": "active", "name": "שמרית שרותי עובדים 2023 בע\"מ", "address": "החירות 14 יבנה", "phone": "050-4836300"},
+  {"id": 6, "contact": "מיכה אילוז", "notes": "", "email": "offic@binamy.co.il", "accPhone": "", "address": "עומרים 9 עומר", "accName": "", "shortName": "בינה", "name": "בינה עובדים זרים לבניין בע\"מ", "status": "active", "phone": "050-569-6988", "hp": "515373454"},
+  {"id": 7, "email": "rafi41088@gmail.com", "name": "משביר יעקב בע\"מ", "shortName": "משביר יעקב", "status": "active", "notes": "", "accName": "", "phone": "052-390-1196", "accPhone": "", "address": "עומרים 9 עומר", "hp": "516900701", "contact": "לירן"},
+  {"notes": "", "accName": "", "email": "", "id": 8, "hp": "516884863", "accPhone": "", "contact": "איהב", "name": "קורפו בניה בע\"מ", "status": "active", "shortName": "קורפו", "phone": "054-992-2361", "address": ""},
+  {"contact": "לירז", "id": 10, "address": "", "phone": "052-5445551", "status": "active", "accName": "לירז", "accPhone": "052-5445551", "notes": "", "name": "קורל ב. פרויקטים בע\"מ", "email": "liraz@koralprojects.com", "hp": "516184876"},
+  {"notes": "", "address": "עומרים 9 עומר", "hp": "515373454", "status": "active", "shortName": "בינה", "contact": "", "email": "offic@binamy.co.il", "id": 143, "accPhone": "", "name": "בינה עובדים זרים לבניין בע\"מ", "accName": "", "phone": "08-9257979"},
+  {"accName": "", "accPhone": "", "id": 181, "phone": "052-6338899", "contact": "", "notes": "", "status": "potential", "hp": "516879665", "address": "דוד המלך 1 הרצליה", "email": "office@yar2023.co.il", "name": "י.ע.ר 2023 עובדים זרים בע\"מ"},
+  {"hp": "516894219", "address": "כרכום 16 נוף הגליל", "phone": "050-4411111", "status": "active", "name": "מגיק פאוור בע\"מ", "contact": "", "email": "M.Power.ltd1@gmail.com", "notes": "", "accName": "", "shortName": "מגיק פאוור", "accPhone": "", "id": 198},
+  {"address": "עומרים 9 עומר", "id": 205, "phone": "050-3200591", "status": "active", "contact": "", "accPhone": "", "name": "משביר יעקב בע\"מ", "email": "rafi41088@gmail.com", "shortName": "משביר יעקב", "notes": "", "accName": "", "hp": "516900701"},
+  {"email": "office@oznewpower.com", "address": "דוד המלך 124 הרצליה", "notes": "", "id": 212, "name": "ניו פאוור עובדים זרים בע\"מ", "accPhone": "", "contact": "", "status": "potential", "phone": "09-9543765", "hp": "514561646", "accName": ""},
+  {"accName": "", "phone": "050-5331383", "id": 257, "name": "שיק סין 26 בע\"מ", "email": "shukiz2015@gmail.com", "contact": "", "status": "active", "accPhone": "", "address": "דרך מנחם בגין 144 תל אביב", "shortName": "שיק סין", "notes": "", "hp": "516880994"},
+  {"email": "Avishay@sjob.co.il", "id": 258, "accPhone": "", "name": "שמרית שרותי עובדים 2023 בע\"מ", "accName": "", "notes": "", "phone": "050-9292920", "contact": "", "shortName": "שמרית", "status": "active", "address": "החירות 14 יבנה", "hp": "516892411"},
+  {"status": "active", "accPhone": "", "id": 12, "contact": "", "phone": "", "notes": "", "hp": "", "accName": "", "name": "אגדאדי", "email": ""},
+  {"notes": "", "contact": "לירז", "accPhone": "", "id": 13, "email": "", "accName": "", "hp": "516886074", "status": "active", "phone": "0525445551", "name": "אריאל אינטרנשיונל כוח אדם לבניה בע\"מ"},
 ];
 let clientNextId = 11;
 let clientTab = 'active';
@@ -2872,7 +2742,7 @@ document.getElementById('client-modal').addEventListener('click', e => {
 
 // ============ AI ADVISOR ============
 function getBusinessSnapshot() {
-  const props = ['לבנדה 32','עזאי 38','נתן הנביא 42','הירקון 41 ב"ב','חיים בר לב 104'];
+  const props = ['לבנדה 32','הירקון 41 ב"ב'];
   const snapshot = {
     properties: props.map(p => {
       const isFixed = !!FIXED_COSTS[p];
@@ -2907,7 +2777,7 @@ function getBusinessSnapshot() {
 }
 
 function buildSystemPrompt(snapshot) {
-  return `אתה יועץ עסקי בכיר המתמחה בניהול נכסים והשכרה לתאגידי כוח אדם. אתה מנתח את נתוני העסק של רוז גלובל שירותי קרקע.
+  return `אתה יועץ עסקי בכיר המתמחה בניהול נכסים והשכרה לתאגידי כוח אדם. אתה מנתח את נתוני העסק של דניאל.
 
 נתונים עדכניים של העסק:
 - הכנסות חודשיות: ${snapshot.totalRevenue.toLocaleString('he-IL')} ₪
@@ -2925,7 +2795,7 @@ ${snapshot.properties.map(p=>{ const em=p.emptyRooms>0?', '+p.emptyRooms+'/'+p.t
 - לקוחות פעילים: ${snapshot.activeClients}
 - לקוחות פוטנציאליים: ${snapshot.potentialClients} (מרשימת תאגידים מורשים)
 
-השותפים: צביקה בר חיים, רועי אלקסלסי, אוהד שינה. עובד תפעול: יועד.
+
 
 ענה בעברית, בצורה מקצועית אך ישירה. תן המלצות ספציפיות ומעשיות.`;
 }
@@ -3204,7 +3074,7 @@ function autosave() {
   
   const data = getDataSnapshot();
   // Save to localStorage as backup immediately
-  try { localStorage.setItem('rosedaniel_global_backup', JSON.stringify(data)); } catch(e){}
+  try { localStorage.setItem('daniel_v2_backup', JSON.stringify(data)); } catch(e){}
   
   window._lastSaveTime = Date.now();
   const doSave = () => {
@@ -3243,7 +3113,7 @@ function clearData() {
   if (window.saveToCloud) {
     window.saveToCloud({_cleared: true, _savedAt: new Date().toISOString()}).then(() => location.reload());
   } else {
-    localStorage.removeItem('rosedaniel_global_backup');
+    localStorage.removeItem('daniel_v2_backup');
     location.reload();
   }
 }
@@ -3266,25 +3136,7 @@ function refreshUI() {
 
 
 // ============ HISTORY ============
-const HISTORY = [
-  // Pre-loaded from Excel data
-  {month:'2025-11',prop:'עזאי 38',income:28500,tenants:21,pph:0,rent:18000,electric:1251,water:1500,arnona:0,other:0},
-  {month:'2025-11',prop:'נתן הנביא 42',income:73400,tenants:65,pph:0,rent:39000,electric:5272,water:726,arnona:2826,other:0},
-  {month:'2025-11',prop:'לבנדה 32',income:80200,tenants:0,pph:1250,rent:105000,electric:0,water:0,arnona:0,other:0},
-  {month:'2025-12',prop:'עזאי 38',income:28500,tenants:21,pph:0,rent:18000,electric:1500,water:1500,arnona:0,other:0},
-  {month:'2025-12',prop:'נתן הנביא 42',income:73400,tenants:65,pph:0,rent:39000,electric:5272,water:874,arnona:2826,other:0},
-  {month:'2025-12',prop:'לבנדה 32',income:86650,tenants:0,pph:1250,rent:105000,electric:0,water:0,arnona:0,other:0},
-  {month:'2026-01',prop:'עזאי 38',income:28500,tenants:21,pph:0,rent:18000,electric:1750,water:1500,arnona:0,other:0},
-  {month:'2026-01',prop:'נתן הנביא 42',income:73400,tenants:65,pph:0,rent:39000,electric:0,water:0,arnona:2714,other:0},
-  {month:'2026-01',prop:'לבנדה 32',income:106650,tenants:0,pph:1250,rent:133250,electric:0,water:0,arnona:0,other:0},
-  {month:'2026-02',prop:'עזאי 38',income:28500,tenants:21,pph:0,rent:18000,electric:2350,water:1750,arnona:0,other:0},
-  {month:'2026-02',prop:'נתן הנביא 42',income:73400,tenants:65,pph:0,rent:39000,electric:0,water:0,arnona:2714,other:0},
-  {month:'2026-02',prop:'לבנדה 32',income:70400,tenants:0,pph:1250,rent:105000,electric:0,water:0,arnona:0,other:0},
-  {month:'2026-02',prop:'הירקון 41 ב"ב',income:31885,tenants:22,pph:1250,rent:25500,electric:0,water:0,arnona:0,other:0},
-  // מאפריל 2026 — עלות שכירות לבנדה עודכנה ל-126,000 ₪
-  {month:'2026-04',prop:'לבנדה 32',income:0,tenants:0,pph:1250,rent:126000,electric:0,water:0,arnona:0,other:0},
-  {month:'2026-05',prop:'לבנדה 32',income:0,tenants:0,pph:1250,rent:126000,electric:0,water:0,arnona:0,other:0},
-];
+const HISTORY = [];
 let histView = 'chart';
 let histChart = null;
 
@@ -3524,12 +3376,7 @@ function loadHistEntry(month, prop) {
 
 
 // ============ GENERAL EXPENSES ============
-const GENERAL_EXPENSES = [
-  {month:'2025-11',yoad:12000,lawyer:1054.75,accountant:1500,extra:[]},
-  {month:'2025-12',yoad:12000,lawyer:1054.75,accountant:1500,extra:[]},
-  {month:'2026-01',yoad:12000,lawyer:1054.75,accountant:1500,extra:[]},
-  {month:'2026-02',yoad:12000,lawyer:1054.75,accountant:1500,extra:[{desc:'רואה חשבון',amount:1500}]},
-];
+const GENERAL_EXPENSES = [];
 
 let extraRowCount = 0;
 
@@ -3600,7 +3447,7 @@ function getYoadExpensesTotal(month) {
 
 function getGeneralTotal(month) {
   const g = GENERAL_EXPENSES.find(x=>x.month===month);
-  if(!g) return 12000+1054.75+1500; // default
+  if(!g) return 0;
   return (g.yoad||0) + (g.lawyer||0) + (g.accountant||0) + (g.extra||[]).reduce((s,e)=>s+e.amount,0);
 }
 
@@ -3721,7 +3568,7 @@ function getQuarters() {
 }
 
 function getFullMonthPL(month) {
-  const props = ['לבנדה 32','עזאי 38','נתן הנביא 42','הירקון 41 ב"ב','חיים בר לב 104'];
+  const props = ['לבנדה 32','הירקון 41 ב"ב'];
   let income=0, propExpenses=0;
   props.forEach(p => {
     const h = HISTORY.find(x=>x.month===month&&x.prop===p);
@@ -3862,7 +3709,7 @@ function populateClientSelects() {
 
 // ============ PROPERTY SHEET ============
 const PROP_MONTHS = ['2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05'];
-const PROP_NAMES_LIST = ['לבנדה 32','עזאי 38','נתן הנביא 42','הירקון 41 ב"ב','חיים בר לב 104'];
+const PROP_NAMES_LIST = ['לבנדה 32','הירקון 41 ב"ב'];
 
 function getMonthShort(m) {
   const [yr,mo] = m.split('-');
@@ -4157,9 +4004,7 @@ function saveAllHistEntries() {
 
 
 // ============ BROKERAGE ============
-const BROKERAGE = [
-  // Past entries can be added here
-];
+const BROKERAGE = [];
 
 function updateBrokPreview() {
   const workers = parseInt(document.getElementById('brok-workers').value)||0;
@@ -4498,12 +4343,7 @@ let duduNextId = 1;
 let duduFilter = 'all';
 
 // Phone numbers for WhatsApp reminders
-const TEAM_PHONES = {
-  'יועד': '972544885617',
-  'רועי': '972552848735',
-  'צביקה': '972544750571',
-  'אוהד': '',
-};
+const TEAM_PHONES = {};
 
 function setTaskMainTab(tab, el) {
   document.querySelectorAll('#task-main-tabs .tab').forEach(t=>t.classList.remove('active'));
@@ -4749,14 +4589,6 @@ function getBillingClientsForMonth(month) {
     });
   });
   Object.entries(groups).forEach(([g,amt])=>clients.push({client:g, amount:amt}));
-
-  // ח.ח.א + חיים בר לב
-  var hblAmt = (PROP_INCOME_FIXED&&PROP_INCOME_FIXED['חיים בר לב 104'])||14500;
-  if(!groups['ח.ח.א']) clients.push({client:'ח.ח.א', amount:hblAmt});
-  else {
-    const idx = clients.findIndex(c=>c.client==='ח.ח.א');
-    if(idx>=0) clients[idx].amount += hblAmt;
-  }
 
   // קורל תיווך
   const brok = getBrokerageTotal(month);
@@ -5148,10 +4980,10 @@ document.getElementById('ef-date').value = new Date().toISOString().split('T')[0
 function saveDailyBackup(data) {
   try {
     const today = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
-    const key = 'rosedaniel_backup_' + today;
+    const key = 'daniel_v2_daily_' + today;
     
     // Clean up old backups FIRST to free space
-    const allKeys = Object.keys(localStorage).filter(k=>k.startsWith('rosedaniel_backup_'));
+    const allKeys = Object.keys(localStorage).filter(k=>k.startsWith('daniel_v2_daily_'));
     allKeys.sort().reverse(); // newest first
     allKeys.slice(2).forEach(k => { try { localStorage.removeItem(k); } catch(e){} }); // keep only 2 most recent
     
@@ -5163,7 +4995,7 @@ function saveDailyBackup(data) {
       } catch(quotaErr) {
         // Storage full - remove ALL old backups and try once more
         console.warn('Storage full, clearing all old backups');
-        Object.keys(localStorage).filter(k=>k.startsWith('rosedaniel_backup_')).forEach(k=>{
+        Object.keys(localStorage).filter(k=>k.startsWith('daniel_v2_daily_')).forEach(k=>{
           try { localStorage.removeItem(k); } catch(e){}
         });
         try { localStorage.setItem(key, JSON.stringify(data)); } catch(e2) {
@@ -5175,24 +5007,24 @@ function saveDailyBackup(data) {
 }
 
 function listBackups() {
-  const keys = Object.keys(localStorage).filter(k=>k.startsWith('rosedaniel_backup_')).sort().reverse();
+  const keys = Object.keys(localStorage).filter(k=>k.startsWith('daniel_v2_daily_')).sort().reverse();
   return keys.map(k => {
     try {
       const d = JSON.parse(localStorage.getItem(k));
-      return {date: k.replace('rosedaniel_backup_',''), key: k, savedAt: d._savedAt, size: localStorage.getItem(k).length};
+      return {date: k.replace('daniel_v2_daily_',''), key: k, savedAt: d._savedAt, size: localStorage.getItem(k).length};
     } catch(e) { return {date: k, key: k, error: true}; }
   });
 }
 
 function restoreBackup(key) {
-  if (!confirm('לשחזר גיבוי מ-' + key.replace('rosedaniel_backup_','') + '? הנתונים הנוכחיים יוחלפו.')) return;
+  if (!confirm('לשחזר גיבוי מ-' + key.replace('daniel_v2_daily_','') + '? הנתונים הנוכחיים יוחלפו.')) return;
   try {
     const data = JSON.parse(localStorage.getItem(key));
     if (!data || !data.TENANTS) { alert('גיבוי לא תקין'); return; }
     applyData(data);
     autosave();
     renderDashboard();
-    showSaveIndicator('✅ שוחזר מגיבוי ' + key.replace('rosedaniel_backup_',''));
+    showSaveIndicator('✅ שוחזר מגיבוי ' + key.replace('daniel_v2_daily_',''));
     document.getElementById('backup-modal').remove();
   } catch(e) { alert('שגיאה בשחזור: ' + e.message); }
 }
@@ -5233,7 +5065,7 @@ function showBackupsModal() {
 function saveManualBackup() {
   try {
     const now = new Date();
-    const key = 'rosedaniel_backup_' + now.toISOString().split('T')[0] + '_' + now.getHours() + 'h';
+    const key = 'daniel_v2_daily_' + now.toISOString().split('T')[0] + '_' + now.getHours() + 'h';
     const data = getDataSnapshot();
     localStorage.setItem(key, JSON.stringify(data));
     showSaveIndicator('💾 גיבוי נשמר');
@@ -5320,7 +5152,7 @@ function saveAddRoom() {
   document.getElementById('add-room-modal').style.display = 'none';
   currentTenantProp = prop;
   const tabs = document.querySelectorAll('#tenant-tabs .tab');
-  const propNames = ['לבנדה 32','עזאי 38','נתן הנביא 42','הירקון 41 ב"ב','חיים בר לב 104'];
+  const propNames = ['לבנדה 32','הירקון 41 ב"ב'];
   tabs.forEach((t,i) => t.classList.toggle('active', propNames[i] === prop));
   renderTenantMap();
 }
@@ -5915,7 +5747,7 @@ function buildTaagidReport(taagidName, prop, dateStr) {
   var contactName = client ? client.contact : '';
   var nl = '\n';
   var text = 'שלום רב' + (contactName?' '+contactName:'') + ',' + nl + nl;
-  text += 'אנו רוז גלובל שירותי קרקע.' + nl;
+  text += 'אנו דניאל.' + nl;
   if(prop) text += 'היינו בנכס ' + prop;
   if(visits.length) text += ' בתאריך ' + visits[0].date;
   text += '.' + nl + nl + 'להלן התקלות הדורשות את טיפולכם:' + nl + nl;
@@ -5926,7 +5758,7 @@ function buildTaagidReport(taagidName, prop, dateStr) {
     if(t.priority==='urgent') text += ' - דחוף';
     text += nl;
   });
-  text += nl + 'נודה לטיפולכם בהקדם.' + nl + 'רוז גלובל שירותי קרקע';
+  text += nl + 'נודה לטיפולכם בהקדם.' + nl + 'דניאל';
   return text;
 }
 
@@ -5959,7 +5791,7 @@ function buildHandlerReport(handler, prop, dateStr) {
       text += nl;
     });
   }
-  text += nl + 'בברכה,' + nl + 'רוז גלובל';
+  text += nl + 'בברכה,' + nl + 'דניאל';
   return text;
 }
 function sendToHandler(handler, taagidName, prop) {
@@ -6051,7 +5883,7 @@ function renderVisitsWeeklyDash() {
   const weekStartStr = weekStart.toISOString().split('T')[0];
   const weekEndStr = weekEnd.toISOString().split('T')[0];
   
-  const props = ['לבנדה 32','עזאי 38','נתן הנביא 42','הירקון 41 ב"ב','חיים בר לב 104'];
+  const props = ['לבנדה 32','הירקון 41 ב"ב'];
   const thisWeekVisits = VISITS.filter(function(v){return v.date>=weekStartStr&&v.date<=weekEndStr;});
   
   const rows = props.map(function(prop) {
@@ -6177,7 +6009,7 @@ function editVisit(id) {
 
 // ============ MAX STOCK ============
 const MS_RATE = 1100; // ₪ per worker before VAT
-let MS_BRANCHES = [{"id": 1, "name": "ביג מקס", "hp": "515456002", "thai_m": 7, "thai_f": 8, "thai_t": 15, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 2, "name": "מקס ירושלים", "hp": "516714482", "thai_m": 2, "thai_f": 2, "thai_t": 4, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 3, "name": "כפר סבא", "hp": "515153542", "thai_m": 0, "thai_f": 0, "thai_t": 0, "indian_m": 5, "indian_f": 5, "indian_t": 10, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 4, "name": "אור עקיבא", "hp": "517129763", "thai_m": 5, "thai_f": 5, "thai_t": 10, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 5, "name": "מיקה מקס", "hp": "514880558", "thai_m": 0, "thai_f": 0, "thai_t": 0, "indian_m": 4, "indian_f": 6, "indian_t": 10, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 6, "name": "מקס אילת", "hp": "515593333", "thai_m": 0, "thai_f": 0, "thai_t": 0, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 7, "name": "מקס אמות באר שבע", "hp": "515715688", "thai_m": 10, "thai_f": 9, "thai_t": 19, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 8, "name": "מקס אשדוד", "hp": "515268993", "thai_m": 4, "thai_f": 4, "thai_t": 8, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 9, "name": "מקס אשקלון", "hp": "515914711", "thai_m": 4, "thai_f": 8, "thai_t": 12, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 10, "name": "מקס בארות יצחק", "hp": "516648565", "thai_m": 0, "thai_f": 0, "thai_t": 0, "indian_m": 4, "indian_f": 8, "indian_t": 12, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 11, "name": "מקס בית שמש", "hp": "515036333", "thai_m": 5, "thai_f": 4, "thai_t": 9, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 12, "name": "מקס בת ים", "hp": "516808417", "thai_m": 3, "thai_f": 6, "thai_t": 9, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 13, "name": "מקס גדרה", "hp": "516863545", "thai_m": 5, "thai_f": 7, "thai_t": 12, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 14, "name": "מקס דימונה", "hp": "515153500", "thai_m": 5, "thai_f": 4, "thai_t": 9, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 15, "name": "מקס הנהלה", "hp": "513618967", "thai_m": 52, "thai_f": 0, "thai_t": 52, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 16, "name": "מקס חדרה", "hp": "514234913", "thai_m": 0, "thai_f": 12, "thai_t": 12, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 17, "name": "מקס חולון", "hp": "515914729", "thai_m": 0, "thai_f": 0, "thai_t": 0, "indian_m": 4, "indian_f": 8, "indian_t": 12, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 18, "name": "מקס טבריה", "hp": "515359768", "thai_m": 2, "thai_f": 2, "thai_t": 4, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 19, "name": "מקס יבנה", "hp": "516837218", "thai_m": 2, "thai_f": 2, "thai_t": 4, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 20, "name": "מקס כרמיאל", "hp": "516205622", "thai_m": 2, "thai_f": 2, "thai_t": 4, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 21, "name": "מקס מודיעין", "hp": "515666923", "thai_m": 0, "thai_f": 0, "thai_t": 0, "indian_m": 4, "indian_f": 6, "indian_t": 10, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 22, "name": "מקס מישור אדומים", "hp": "516690955", "thai_m": 4, "thai_f": 6, "thai_t": 10, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 23, "name": "מקס נהריה", "hp": "516482643", "thai_m": 6, "thai_f": 6, "thai_t": 12, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 24, "name": "מקס נוף הגליל", "hp": "516430725", "thai_m": 12, "thai_f": 0, "thai_t": 12, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 25, "name": "מקס נתניה", "hp": "515776565", "thai_m": 5, "thai_f": 5, "thai_t": 10, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 26, "name": "מקס נתניה 2", "hp": "515591261", "thai_m": 5, "thai_f": 5, "thai_t": 10, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 27, "name": "מקס עפולה", "hp": "514769603", "thai_m": 3, "thai_f": 3, "thai_t": 6, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 28, "name": "מקס פולג", "hp": "515811545", "thai_m": 5, "thai_f": 8, "thai_t": 13, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 29, "name": "מקס פתח תקווה", "hp": "515359719", "thai_m": 6, "thai_f": 10, "thai_t": 16, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 30, "name": "מקס ק. אליעזר", "hp": "514184308", "thai_m": 2, "thai_f": 2, "thai_t": 4, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 31, "name": "מקס קריית גת", "hp": "516785151", "thai_m": 7, "thai_f": 7, "thai_t": 14, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 32, "name": "מקס קריית ים", "hp": "516863149", "thai_m": 4, "thai_f": 4, "thai_t": 8, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 33, "name": "מקס ראשון לציון", "hp": "514448786", "thai_m": 0, "thai_f": 0, "thai_t": 0, "indian_m": 9, "indian_f": 5, "indian_t": 14, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 34, "name": "מקס רחובות", "hp": "515800092", "thai_m": 0, "thai_f": 0, "thai_t": 0, "indian_m": 7, "indian_f": 8, "indian_t": 15, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 35, "name": "מקס רמלה", "hp": "516275765", "thai_m": 4, "thai_f": 8, "thai_t": 12, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 36, "name": "מקס רעננה", "hp": "516148475", "thai_m": 6, "thai_f": 0, "thai_t": 6, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 37, "name": "מקס שדרות", "hp": "516360351", "thai_m": 4, "thai_f": 4, "thai_t": 8, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 38, "name": "מקס שער הכרמל", "hp": "515382356", "thai_m": 4, "thai_f": 4, "thai_t": 8, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 39, "name": "מקס תל חנן", "hp": "516903648", "thai_m": 2, "thai_f": 4, "thai_t": 6, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}, {"id": 40, "name": "מקס תלפיות", "hp": "515036309", "thai_m": 10, "thai_f": 6, "thai_t": 16, "indian_m": 0, "indian_f": 0, "indian_t": 0, "sri_m": 0, "sri_f": 0, "sri_t": 0}];
+let MS_BRANCHES = [];
 let msBranchEditId = null;
 let msBranchNextId = 1000;
 
@@ -6641,9 +6473,10 @@ function populateAllMonthSelects() {
   selIds.forEach(function(id) {
     var el = document.getElementById(id);
     if(!el) return;
-    var cur = el.value || currentMonth;
+    var cur = (window._monthsInit ? el.value : '') || currentMonth;
     el.innerHTML = getMonthOptions(cur);
   });
+  window._monthsInit = true;
 }
 
 async function initApp() {
@@ -6677,7 +6510,7 @@ async function initApp() {
   // Only use localStorage if Firebase completely failed
   if (!loaded) {
     try {
-      const backup = localStorage.getItem('rosedaniel_global_backup');
+      const backup = localStorage.getItem('daniel_v2_backup');
       if (backup) {
         const data = JSON.parse(backup);
         if (data.TENANTS) {
