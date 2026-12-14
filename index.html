@@ -4,192 +4,234 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>רוז גלובל — מערכת ניהול</title>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f5f3ef;
+  --bg: #eef2f8;
   --bg2: #ffffff;
-  --bg3: #f0ede8;
-  --bg4: #e8e4de;
-  --border: rgba(0,0,0,0.07);
-  --border2: rgba(0,0,0,0.12);
-  --text: #2d2a26;
-  --text2: #6b6560;
-  --text3: #a09890;
-  --accent: #8b7fd4;
-  --accent2: #7367c0;
-  --green: #4a9e7a;
-  --green-bg: #e8f5ef;
-  --red: #c0655a;
-  --red-bg: #faeae8;
-  --amber: #b8873a;
-  --amber-bg: #fef3e2;
-  --blue: #5a85b8;
-  --blue-bg: #e8f0fa;
-  --radius: 10px;
-  --radius-sm: 6px;
+  --bg3: #e9edf4;
+  --bg4: #dde3ee;
+  --border: rgba(16,25,54,0.09);
+  --border2: rgba(16,25,54,0.17);
+  --text: #101936;
+  --text2: #4b5675;
+  --text3: #8a93ad;
+  --accent: #2f5bff;
+  --accent2: #1e40d8;
+  --purple: #2f5bff;
+  --navy: #0c1640;
+  --navy2: #16246a;
+  --green: #0b8f63;
+  --green-bg: #e3f6ee;
+  --red: #d63a3a;
+  --red-bg: #fdecec;
+  --amber: #b7791f;
+  --amber-bg: #fff3dc;
+  --blue: #2a6fc9;
+  --blue-bg: #e6f0ff;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --grid: rgba(47,91,255,0.055);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Heebo', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'IBM Plex Sans Hebrew', 'Heebo', sans-serif; color: var(--text); min-height: 100vh; font-size: 14px; line-height: 1.5;
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased;
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px; background-attachment: fixed;
+}
+::selection { background: rgba(47,91,255,0.2); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* LAYOUT */
 .shell { display: flex; min-height: 100vh; }
-.sidebar { width: 220px; background: #ede9f8; border-left: 1px solid rgba(139,127,212,0.2); padding: 20px 0; display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; justify-content: space-between; }
-.main { flex: 1; padding: 24px; overflow-y: auto; min-width: 0; }
+.sidebar {
+  width: 236px; padding: 22px 12px 14px; display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; justify-content: space-between;
+  background: linear-gradient(175deg, var(--navy) 0%, var(--navy2) 100%); color: #c9d3f5;
+  border-left: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar::-webkit-scrollbar { width: 0; }
+.main { flex: 1; padding: 32px 36px 48px; overflow-y: auto; min-width: 0; }
 
 /* SIDEBAR */
-.logo { padding: 0 20px 24px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-.logo-name { font-size: 15px; font-weight: 700; color: var(--accent2); letter-spacing: -0.3px; }
-.logo-sub { font-size: 11px; color: #a090c8; margin-top: 2px; }
-.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px; cursor: pointer; color: #7060a8; font-size: 13px; font-weight: 400; transition: all 0.15s; border-right: 2px solid transparent; }
-.nav-item:hover { color: var(--text); background: rgba(139,127,212,0.12); }
-.nav-item.active { color: var(--accent2); background: rgba(139,127,212,0.15); border-right-color: var(--accent); font-weight: 500; }
-.nav-icon { font-size: 16px; width: 20px; text-align: center; }
-.nav-badge { margin-right: auto; background: var(--red-bg); color: var(--red); font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 10px; }
+.logo { padding: 2px 12px 20px; border-bottom: 1px dashed rgba(255,255,255,0.16); margin-bottom: 14px; }
+.logo-name { font-size: 19px; font-weight: 700; color: #ffffff; letter-spacing: -0.4px; }
+.logo-sub { font-size: 12px; color: #8fa0de; margin-top: 2px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 2px; cursor: pointer; color: #b4c0ee; font-size: 14px; font-weight: 400; transition: background 0.15s, color 0.15s; border-radius: 10px; }
+.nav-item:hover { color: #ffffff; background: rgba(255,255,255,0.07); }
+.nav-item.active { color: var(--navy); background: #ffffff; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,0.28); }
+.nav-icon { font-size: 16px; width: 22px; text-align: center; }
+.nav-badge { margin-right: auto; background: #ff5a5a; color: #ffffff; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; min-width: 22px; text-align: center; }
+.nav-badge[style*="background"] { color: var(--navy); }
+.sidebar .btn { color: #dfe6ff !important; border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.05); }
+.sidebar .btn:hover { background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.35); }
 
 /* PAGES */
 .page { display: none; }
 .page.active { display: block; }
 
 /* TYPOGRAPHY */
-.page-title { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; }
-.page-sub { font-size: 13px; color: var(--text2); margin-bottom: 24px; }
+.page-title { font-size: 32px; font-weight: 700; letter-spacing: -0.9px; line-height: 1.15; margin-bottom: 6px; }
+.page-sub { font-size: 14px; color: var(--text2); margin-bottom: 26px; }
+
+/* DASHBOARD HEADER — the drawing sheet */
+#dash-header {
+  position: relative; overflow: hidden; margin-bottom: 24px !important; padding: 30px 32px !important; border: 0 !important; border-radius: 22px !important; color: #fff;
+  background-color: var(--navy) !important;
+  background-image:
+    radial-gradient(520px 260px at 12% 0%, rgba(47,91,255,0.55), transparent 70%),
+    linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px) !important;
+  background-size: auto, 28px 28px, 28px 28px !important;
+  box-shadow: 0 22px 44px -22px rgba(12,22,64,0.65);
+}
+#dash-greeting { font-size: 34px !important; font-weight: 700 !important; letter-spacing: -1px !important; color: #ffffff !important; line-height: 1.15; }
+#dash-date { color: #a9b8f2 !important; font-size: 14px !important; margin-top: 6px !important; }
+#dash-quote { color: #dbe3ff !important; border-right: 2px solid #ffb020 !important; font-style: normal !important; font-size: 14px !important; }
 
 /* CARDS */
-.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-.card-title { font-size: 11px; font-weight: 500; color: var(--text3); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: 0 10px 28px -20px rgba(12,22,64,0.35); }
+.card-title { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 14px; }
 
 /* METRIC GRID */
-.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
-.metric { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-.metric-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
-.metric-value { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
-.metric-sub { font-size: 11px; color: var(--text2); margin-top: 4px; }
-.green { color: #3a8a68; }
-.red { color: #b85a50; }
-.amber { color: #a07830; }
-.blue { color: #4a78b0; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(172px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.metric { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px 15px; transition: transform 0.15s, box-shadow 0.15s; }
+.metric:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -20px rgba(12,22,64,0.45); }
+.metric-label { position: relative; font-size: 12.5px; font-weight: 500; color: var(--text2); padding-bottom: 10px; margin-bottom: 10px; }
+/* dimension line, as on a floor plan */
+.metric-label::after { content: ''; position: absolute; right: 0; left: 0; bottom: 0; height: 7px;
+  background: linear-gradient(var(--border2), var(--border2)) center / 100% 1px no-repeat;
+  border-right: 1px solid var(--border2); border-left: 1px solid var(--border2); }
+.metric-value { font-size: 27px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.1; }
+.metric-sub { font-size: 12px; color: var(--text3); margin-top: 6px; }
+.green { color: #0b8f63; }
+.red { color: #d63a3a; }
+.amber { color: #b7791f; }
+.blue { color: #2a6fc9; }
 
 /* GRID 2COL */
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
 
 /* TABLE */
-.table-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th { padding: 10px 14px; text-align: right; color: var(--text3); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border); background: #faf9f7; }
-td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--border); color: var(--text2); }
+.table-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; overflow-x: auto; margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { padding: 12px 16px; text-align: right; color: var(--text2); font-weight: 600; font-size: 12px; border-bottom: 1px solid var(--border2); background: #f4f6fb; white-space: nowrap; }
+td { padding: 11px 16px; text-align: right; border-bottom: 1px solid var(--border); color: var(--text2); }
 tr:last-child td { border-bottom: none; }
-tr:hover td { background: #faf9f7; color: var(--text); }
-td strong { color: var(--text); font-weight: 500; }
-.total-row td { background: #f5f3ef; color: var(--text); font-weight: 600; border-top: 1px solid var(--border2); }
+tr:hover td { background: #f4f7ff; color: var(--text); }
+td strong { color: var(--text); font-weight: 600; }
+.total-row td { background: var(--navy); color: #ffffff; font-weight: 600; border-top: 0; }
+.total-row:hover td { background: var(--navy); color: #ffffff; }
 
 /* BADGES */
-.badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 500; }
 .badge-green { background: var(--green-bg); color: var(--green); }
 .badge-red { background: var(--red-bg); color: var(--red); }
 .badge-amber { background: var(--amber-bg); color: var(--amber); }
 .badge-blue { background: var(--blue-bg); color: var(--blue); }
-.badge-purple { background: rgba(124,106,247,0.15); color: var(--accent); }
+.badge-purple { background: rgba(47,91,255,0.12); color: var(--accent2); }
 
 /* BUTTONS */
-.btn { padding: 8px 16px; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: transparent; color: var(--text); cursor: pointer; font-size: 13px; font-family: 'Heebo', sans-serif; transition: all 0.15s; }
-.btn:hover { background: var(--bg3); border-color: var(--border2); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: white; }
+.btn { padding: 9px 18px; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: var(--bg2); color: var(--text); cursor: pointer; font-size: 13.5px; font-weight: 500; font-family: inherit; transition: background 0.15s, border-color 0.15s, transform 0.1s; }
+.btn:hover { background: var(--bg3); }
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: white; box-shadow: 0 8px 18px -8px rgba(47,91,255,0.7); }
 .btn-primary:hover { background: var(--accent2); border-color: var(--accent2); }
-.btn-sm { padding: 4px 10px; font-size: 12px; }
-.btn-danger { color: var(--red); border-color: rgba(248,113,113,0.3); }
+.btn-sm { padding: 5px 12px; font-size: 12.5px; border-radius: 8px; }
+.btn-danger { color: var(--red); border-color: rgba(214,58,58,0.3); }
 .btn-danger:hover { background: var(--red-bg); }
 .btn-row { display: flex; gap: 8px; }
 
 /* FORMS */
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
 .form-grid.three { grid-template-columns: 1fr 1fr 1fr; }
 .form-grid.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
-.form-group { display: flex; flex-direction: column; gap: 5px; }
-.form-group label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; }
-input, select, textarea { background: #faf9f7; border: 1px solid var(--border2); border-radius: var(--radius-sm); padding: 8px 12px; color: var(--text); font-size: 13px; font-family: 'Heebo', sans-serif; width: 100%; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); background: #fff; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 12.5px; font-weight: 500; color: var(--text2); }
+input, select, textarea { background: #ffffff; border: 1px solid var(--border2); border-radius: var(--radius-sm); padding: 9px 12px; color: var(--text); font-size: 14px; font-family: inherit; width: 100%; transition: border-color 0.15s, box-shadow 0.15s; }
+input[type="checkbox"], input[type="radio"] { width: auto; accent-color: var(--accent); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,91,255,0.16); }
 select option { background: #fff; }
 textarea { resize: vertical; min-height: 70px; }
 
 /* SECTION HEADER */
-.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.section-title { font-size: 14px; font-weight: 600; }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+.section-title { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
 
 /* TABS */
-.tab-row { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-.tab { padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; background: transparent; cursor: pointer; font-size: 12px; color: var(--text2); font-family: 'Heebo', sans-serif; transition: all 0.15s; }
-.tab:hover { color: var(--text); border-color: var(--border2); }
-.tab.active { background: var(--accent); border-color: var(--accent); color: white; font-weight: 500; }
+.tab-row { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+.tab { padding: 8px 16px; border: 1px solid var(--border2); border-radius: 999px; background: var(--bg2); cursor: pointer; font-size: 13.5px; color: var(--text2); font-family: inherit; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.tab:hover { color: var(--text); border-color: var(--accent); }
+.tab.active { background: var(--navy); border-color: var(--navy); color: white; font-weight: 600; }
 
 /* ALERTS */
-.alert { padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 10px; }
-.alert-red { background: var(--red-bg); border: 1px solid rgba(248,113,113,0.2); color: var(--red); }
-.alert-amber { background: var(--amber-bg); border: 1px solid rgba(251,191,36,0.2); color: var(--amber); }
-.alert-green { background: var(--green-bg); border: 1px solid rgba(52,211,153,0.2); color: var(--green); }
+.alert { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13.5px; margin-bottom: 10px; }
+.alert-red { background: var(--red-bg); border: 1px solid rgba(214,58,58,0.22); color: var(--red); }
+.alert-amber { background: var(--amber-bg); border: 1px solid rgba(245,158,11,0.3); color: var(--amber); }
+.alert-green { background: var(--green-bg); border: 1px solid rgba(11,143,99,0.22); color: var(--green); }
 
 /* TASK ITEM */
-.task-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 6px; transition: opacity 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
-.task-item.done { opacity: 0.4; }
+.task-item { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; transition: opacity 0.2s, border-color 0.15s; }
+.task-item:hover { border-color: var(--border2); }
+.task-item.done { opacity: 0.45; }
 .task-item.done .task-desc { text-decoration: line-through; }
-.task-check { width: 18px; height: 18px; border: 1.5px solid var(--border2); border-radius: 4px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; background: transparent; transition: all 0.15s; }
+.task-check { width: 20px; height: 20px; border: 1.5px solid var(--border2); border-radius: 6px; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 1px; background: #fff; transition: all 0.15s; }
+.task-check:hover { border-color: var(--green); }
 .task-check.checked { background: var(--green); border-color: var(--green); }
-.task-check.checked::after { content: '✓'; color: white; font-size: 11px; font-weight: 700; }
-.task-body { flex: 1; }
-.task-desc { font-size: 13px; color: var(--text); margin-bottom: 4px; }
-.task-meta { font-size: 11px; color: var(--text3); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.priority-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
-.p-urgent { background: #c0655a; }
-.p-normal { background: #b8873a; }
-.p-low { background: #4a9e7a; }
+.task-check.checked::after { content: '✓'; color: white; font-size: 12px; font-weight: 700; }
+.task-body { flex: 1; min-width: 0; }
+.task-desc { font-size: 14px; color: var(--text); margin-bottom: 4px; }
+.task-meta { font-size: 12px; color: var(--text3); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.priority-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 7px; }
+.p-urgent { background: #d63a3a; box-shadow: 0 0 0 3px rgba(214,58,58,0.18); }
+.p-normal { background: #f59e0b; }
+.p-low { background: #0b8f63; }
 
-.prop-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-.prop-card-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #faf9f7; }
-.prop-card-name { font-size: 14px; font-weight: 600; }
-.prop-card-body { padding: 14px 18px; }
-.prop-stat-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 13px; color: var(--text2); border-bottom: 1px solid var(--border); }
+.prop-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: 0 10px 28px -20px rgba(12,22,64,0.35); }
+.prop-card-header { padding: 15px 20px; border-bottom: 1px dashed var(--border2); display: flex; justify-content: space-between; align-items: center; background: #f4f6fb; }
+.prop-card-name { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+.prop-card-body { padding: 12px 20px 14px; }
+.prop-stat-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 13.5px; color: var(--text2); border-bottom: 1px solid var(--border); }
 .prop-stat-row:last-child { border-bottom: none; }
-.prop-stat-row span:last-child { font-weight: 500; color: var(--text); }
+.prop-stat-row span:last-child { font-weight: 600; color: var(--text); }
 
 /* INVOICE BLOCK */
-.invoice-block { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-.invoice-header { padding: 12px 18px; background: #f5f3ef; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
-.invoice-company { font-size: 15px; font-weight: 600; }
-.invoice-total { font-size: 18px; font-weight: 700; color: #3a8a68; }
-.invoice-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.invoice-block { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; }
+.invoice-header { padding: 14px 20px; background: #f4f6fb; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--border2); }
+.invoice-company { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
+.invoice-total { font-size: 20px; font-weight: 700; color: #0b8f63; letter-spacing: -0.4px; }
+.invoice-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 20px; border-bottom: 1px solid var(--border); font-size: 13.5px; }
 .invoice-row:last-child { border-bottom: none; }
-.invoice-note { font-size: 11px; color: var(--text3); margin-top: 2px; }
-.invoice-subtotal { background: #faf9f7; font-weight: 600; color: var(--text); }
+.invoice-note { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.invoice-subtotal { background: #f4f6fb; font-weight: 600; color: var(--text); }
 
 /* PRORATA BOX */
-.he-inline {
-  background: var(--bg2);
-  border: 0.5px solid var(--border2);
-  border-radius: 4px;
-  padding: 4px 6px;
-  font-size: 12px;
-  font-family: inherit;
-  color: var(--text);
-  text-align: left;
-}
-.he-inline:focus { outline: 1px solid var(--purple); }
-.prorata-box { background: var(--blue-bg); border: 1px solid rgba(96,165,250,0.2); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; color: var(--blue); margin-bottom: 12px; }
+.he-inline { background: var(--bg2); border: 1px solid var(--border2); border-radius: 6px; padding: 4px 6px; font-size: 12px; font-family: inherit; color: var(--text); text-align: left; }
+.he-inline:focus { outline: 2px solid var(--accent); }
+.prorata-box { background: var(--blue-bg); border: 1px solid rgba(42,111,201,0.22); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; color: var(--blue); margin-bottom: 12px; }
 
 /* MOBILE */
+.mobile-nav { display: none; gap: 4px; overflow-x: auto; background: var(--navy); margin: -16px -16px 18px; padding: 10px 12px; white-space: nowrap; -webkit-overflow-scrolling: touch; position: sticky; top: 0; z-index: 50; }
+.mobile-nav::-webkit-scrollbar { display: none; }
+.mobile-nav .nav-item { padding: 7px 13px; margin: 0; white-space: nowrap; font-size: 13px; flex-shrink: 0; border-radius: 999px; }
+.mobile-nav .nav-item.active { box-shadow: none; }
 @media (max-width: 768px) {
   .sidebar { display: none; }
-  .main { padding: 16px; }
-  .form-grid.four { grid-template-columns: 1fr 1fr; }
-  .form-grid.three { grid-template-columns: 1fr 1fr; }
+  .main { padding: 16px 16px 40px; }
+  .form-grid, .form-grid.four, .form-grid.three { grid-template-columns: 1fr 1fr; }
   .grid2 { grid-template-columns: 1fr; }
-  .metrics { grid-template-columns: 1fr 1fr; }
-  table { font-size: 12px; }
-  th, td { padding: 8px 10px; }
+  .metrics { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .metric-value { font-size: 22px; }
+  .page-title { font-size: 26px; }
+  #dash-header { padding: 22px 20px !important; border-radius: 18px !important; }
+  #dash-greeting { font-size: 26px !important; }
+  table { font-size: 12.5px; }
+  th, td { padding: 9px 10px; }
   .mobile-nav { display: flex !important; }
 }
-.mobile-nav { display: none; gap: 0; overflow-x: auto; background: #ede9f8; border-bottom: 1px solid rgba(139,127,212,0.2); margin: -16px -16px 16px; padding: 8px 12px; white-space: nowrap; -webkit-overflow-scrolling: touch; }
-.mobile-nav .nav-item { border-right: none; border-bottom: 2px solid transparent; padding: 6px 12px; white-space: nowrap; font-size: 12px;  flex-shrink: 0; }
-.mobile-nav .nav-item.active { border-bottom-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 <!-- Chart.js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -279,13 +321,13 @@ textarea { resize: vertical; min-height: 70px; }
   <div class="nav-item" onclick="nav('tenants',this)"><span class="nav-icon">🏠</span> דיירים וחדרים</div>
   <div class="nav-item" onclick="nav('movements',this)"><span class="nav-icon">🔄</span> תנועות</div>
   <div class="nav-item" onclick="nav('billing',this)"><span class="nav-icon">💳</span> חשבוניות</div>
-  <div class="nav-item" onclick="nav('invoicetrack',this)"><span class="nav-icon">📑</span> מעקב חשבוניות <span class="nav-badge" id="invtrack-badge" style="background:#e8a030">0</span></div>
+  <div class="nav-item" onclick="nav('invoicetrack',this)"><span class="nav-icon">📑</span> מעקב חשבוניות <span class="nav-badge" id="invtrack-badge" style="background:#f59e0b">0</span></div>
   <div class="nav-item" onclick="nav('tasks',this)" id="nav-tasks"><span class="nav-icon">🔧</span> תקלות ותפעול <span class="nav-badge" id="tasks-badge">0</span></div>
   <div class="nav-item" onclick="nav('expenses',this)"><span class="nav-icon">📋</span> הוצאות יועד</div>
   <div class="nav-item" onclick="nav('clients',this)"><span class="nav-icon">👥</span> לקוחות</div>
   <div class="nav-item" onclick="nav('history',this)"><span class="nav-icon">📈</span> רווח והפסד</div>
   <div class="nav-item" onclick="nav('brokerage',this)"><span class="nav-icon">🤝</span> תיווך</div>
-  <div class="nav-item" onclick="nav('leads',this)"><span class="nav-icon">🎯</span> לידים <span class="nav-badge" id="leads-badge" style="background:#e8a030">0</span></div>
+  <div class="nav-item" onclick="nav('leads',this)"><span class="nav-icon">🎯</span> לידים <span class="nav-badge" id="leads-badge" style="background:#f59e0b">0</span></div>
   <div class="nav-item" onclick="nav('maxstock',this)"><span class="nav-icon">🏪</span> מקס סטוק</div>
   </div>
   <div style="margin-top:auto;padding:16px 20px;border-top:1px solid var(--border)">
@@ -316,21 +358,21 @@ textarea { resize: vertical; min-height: 70px; }
 <!-- DASHBOARD -->
 <div id="page-dashboard" class="page active">
   <!-- HEADER -->
-  <div id="dash-header" style="margin-bottom:20px;padding:20px 24px;background:linear-gradient(135deg,#ede9f8 0%,#f5f3ef 100%);border-radius:12px;border:1px solid rgba(139,127,212,0.15)">
+  <div id="dash-header" style="margin-bottom:20px;padding:20px 24px;background:linear-gradient(135deg,#e6ecff 0%,#f1f4f9 100%);border-radius:12px;border:1px solid rgba(47,91,255,0.15)">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
       <div>
-        <div id="dash-greeting" style="font-size:22px;font-weight:700;color:#2d2a26;letter-spacing:-0.5px"></div>
-        <div id="dash-date" style="font-size:13px;color:#6b6560;margin-top:2px"></div>
+        <div id="dash-greeting" style="font-size:22px;font-weight:700;color:#101936;letter-spacing:-0.5px"></div>
+        <div id="dash-date" style="font-size:13px;color:#4b5675;margin-top:2px"></div>
       </div>
       <div style="text-align:left;max-width:420px">
-        <div id="dash-quote" style="font-size:13px;color:#5a5060;font-style:italic;line-height:1.6;border-right:3px solid #8b7fd4;padding-right:12px"></div>
+        <div id="dash-quote" style="font-size:13px;color:#4b5675;font-style:italic;line-height:1.6;border-right:3px solid #2f5bff;padding-right:12px"></div>
       </div>
     </div>
   </div>
   <!-- METRICS -->
   <div class="metrics" id="dash-metrics"></div>
   <!-- AI ADVISOR IN DASHBOARD -->
-  <div class="card" style="margin-top:16px;border-right:3px solid #7367c0">
+  <div class="card" style="margin-top:16px;border-right:3px solid #1e40d8">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
       <div>
         <div style="font-size:14px;font-weight:500">🤖 יועץ AI</div>
@@ -388,41 +430,41 @@ textarea { resize: vertical; min-height: 70px; }
 
 <!-- ADD ROOM MODAL -->
 <div id="add-room-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);align-items:center;justify-content:center;z-index:300;padding:1rem">
-  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:380px;border:1px solid #e0ddd8;max-height:90vh;overflow-y:auto">
+  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:380px;border:1px solid #d8deea;max-height:90vh;overflow-y:auto">
     <div style="font-size:15px;font-weight:600;margin-bottom:16px">הוספת חדר חדש</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">נכס</label>
-        <select id="ar-prop" onchange="arUpdateFloors()" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">נכס</label>
+        <select id="ar-prop" onchange="arUpdateFloors()" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
           <option>לבנדה 32</option><option>עזאי 38</option><option>נתן הנביא 42</option><option>הירקון 41 ב&quot;ב</option><option>חיים בר לב 104</option>
         </select></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">קומה</label>
-        <select id="ar-floor" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">קומה</label>
+        <select id="ar-floor" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
           <option value="-1">מרתף</option><option value="0">כניסה</option>
           <option value="1">קומה 1</option><option value="2">קומה 2</option>
           <option value="3">קומה 3</option><option value="4">גג</option>
         </select></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">מספר חדר</label>
-        <input type="number" id="ar-room" min="1" placeholder="1" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">תאגיד</label>
-        <select id="ar-company" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">מספר חדר</label>
+        <input type="number" id="ar-room" min="1" placeholder="1" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">תאגיד</label>
+        <select id="ar-company" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
           <option value="">ריק</option>
         </select></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px">
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">אנשים</label>
-        <input type="number" id="ar-people" min="0" value="0" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">מחיר/ראש ₪</label>
-        <input type="number" id="ar-price" value="1250" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">עלות חדר ₪</label>
-        <input type="number" id="ar-cost" value="5100" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">אנשים</label>
+        <input type="number" id="ar-people" min="0" value="0" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">מחיר/ראש ₪</label>
+        <input type="number" id="ar-price" value="1250" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">עלות חדר ₪</label>
+        <input type="number" id="ar-cost" value="5100" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:14px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">הערה</label>
-      <input id="ar-note" placeholder="הערה אופציונלית" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-    <div id="ar-error" style="color:#b85a50;font-size:12px;margin-bottom:8px;display:none"></div>
+    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:14px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">הערה</label>
+      <input id="ar-note" placeholder="הערה אופציונלית" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+    <div id="ar-error" style="color:#d63a3a;font-size:12px;margin-bottom:8px;display:none"></div>
     <div style="display:flex;gap:8px">
-      <button onclick="saveAddRoom()" style="flex:1;padding:9px;background:#2d2a26;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">הוסף חדר</button>
+      <button onclick="saveAddRoom()" style="flex:1;padding:9px;background:#101936;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">הוסף חדר</button>
       <button onclick="document.getElementById('add-room-modal').style.display='none'" style="padding:9px 16px;background:transparent;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">ביטול</button>
     </div>
   </div>
@@ -600,7 +642,7 @@ textarea { resize: vertical; min-height: 70px; }
 
 <!-- VISIT MODAL -->
 <div id="visit-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:flex-start;justify-content:center;z-index:400;padding:0.5rem;overflow-y:auto">
-  <div style="background:#fff;border-radius:12px;padding:16px;width:100%;max-width:480px;border:1px solid #e0ddd8;margin:auto">
+  <div style="background:#fff;border-radius:12px;padding:16px;width:100%;max-width:480px;border:1px solid #d8deea;margin:auto">
     <div style="font-size:15px;font-weight:600;margin-bottom:14px">📍 רישום ביקור</div>
 
     <!-- פרטי ביקור -->
@@ -633,8 +675,8 @@ textarea { resize: vertical; min-height: 70px; }
     <!-- מה נמצא / נעשה -->
     <div style="margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <label style="font-size:11px;color:#a09890;text-transform:uppercase;letter-spacing:0.5px">✅ מה נמצא / מה נעשה</label>
-        <button onclick="addFoundItem()" style="background:#e8f5ef;color:#2d8a5e;border:none;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;font-family:inherit">+ הוסף</button>
+        <label style="font-size:11px;color:#8a93ad;text-transform:uppercase;letter-spacing:0.5px">✅ מה נמצא / מה נעשה</label>
+        <button onclick="addFoundItem()" style="background:#e3f6ee;color:#0b8f63;border:none;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;font-family:inherit">+ הוסף</button>
       </div>
       <div id="vm-found-list" style="display:flex;flex-direction:column;gap:5px"></div>
     </div>
@@ -642,15 +684,15 @@ textarea { resize: vertical; min-height: 70px; }
     <!-- משימות — עם גורם מטפל -->
     <div style="margin-bottom:12px">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <label style="font-size:11px;color:#a09890;text-transform:uppercase;letter-spacing:0.5px">🔴 משימות שנפתחו</label>
-        <button onclick="addOpenedTask()" style="background:#faeae8;color:#b85a50;border:none;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;font-family:inherit">+ הוסף</button>
+        <label style="font-size:11px;color:#8a93ad;text-transform:uppercase;letter-spacing:0.5px">🔴 משימות שנפתחו</label>
+        <button onclick="addOpenedTask()" style="background:#fdecec;color:#d63a3a;border:none;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;font-family:inherit">+ הוסף</button>
       </div>
       <div id="vm-tasks-list" style="display:flex;flex-direction:column;gap:6px"></div>
     </div>
 
     <!-- תמונות -->
     <div style="margin-bottom:14px">
-      <label style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:#f5f3ef;border:1px dashed #ccc;border-radius:8px;font-size:13px;color:#6b6560">
+      <label style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:#f1f4f9;border:1px dashed #ccc;border-radius:8px;font-size:13px;color:#4b5675">
         📷 צלם / העלה תמונה
         <input type="file" id="vm-photos" accept="image/*" multiple capture="environment" style="display:none" onchange="handleVisitPhotos(this)">
       </label>
@@ -658,7 +700,7 @@ textarea { resize: vertical; min-height: 70px; }
     </div>
 
     <div style="display:flex;gap:8px">
-      <button onclick="saveVisit()" style="flex:1;padding:10px;background:#2d2a26;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500">💾 שמור ביקור</button>
+      <button onclick="saveVisit()" style="flex:1;padding:10px;background:#101936;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500">💾 שמור ביקור</button>
       <button onclick="document.getElementById('visit-modal').style.display='none'" style="padding:10px 16px;background:transparent;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">ביטול</button>
     </div>
   </div>
@@ -666,7 +708,7 @@ textarea { resize: vertical; min-height: 70px; }
 
 <!-- TASK MODAL -->
 <div id="ops-task-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:flex-start;justify-content:center;z-index:400;padding:1rem;overflow-y:auto">
-  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:460px;border:1px solid #e0ddd8;margin:auto">
+  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:460px;border:1px solid #d8deea;margin:auto">
     <div style="font-size:15px;font-weight:600;margin-bottom:16px" id="ops-task-modal-title">משימה חדשה</div>
     
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
@@ -710,7 +752,7 @@ textarea { resize: vertical; min-height: 70px; }
     </div>
 
     <div style="display:flex;gap:8px">
-      <button onclick="saveOpsTask()" style="flex:1;padding:10px;background:#2d2a26;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500">💾 שמור</button>
+      <button onclick="saveOpsTask()" style="flex:1;padding:10px;background:#101936;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500">💾 שמור</button>
       <button onclick="document.getElementById('ops-task-modal').style.display='none'" style="padding:10px 16px;background:transparent;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">ביטול</button>
     </div>
   </div>
@@ -780,25 +822,25 @@ textarea { resize: vertical; min-height: 70px; }
 
 <!-- ROOM EDIT MODAL -->
 <div id="room-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);align-items:center;justify-content:center;z-index:200;padding:1rem">
-  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:340px;border:1px solid #e0ddd8">
+  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:340px;border:1px solid #d8deea">
     <div style="font-size:15px;font-weight:600;margin-bottom:16px" id="rm-title">עריכת חדר</div>
-    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">מספר חדר</label>
-      <input type="number" id="rm-room-num" min="1" style="background:#f5f3ef;border:1px solid #e0ddd8;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit;width:100%;box-sizing:border-box"></div>
-    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">תאגיד</label>
-      <select id="rm-company" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
+    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">מספר חדר</label>
+      <input type="number" id="rm-room-num" min="1" style="background:#f1f4f9;border:1px solid #d8deea;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit;width:100%;box-sizing:border-box"></div>
+    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">תאגיד</label>
+      <select id="rm-company" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
         <option value="">ריק</option><option>יער</option><option>שמרית</option><option>בינה</option>
         <option>ניו פאוור</option><option>שיק סין</option><option>שיק צין</option><option>ח.ח.א</option>
         <option>קורפו</option><option>משביר יעקב</option><option>משביר</option><option>מגיק פאוור</option><option>אחר</option>
       </select></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">אנשים</label><input type="number" id="rm-people" min="0" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">מחיר/ראש ₪</label><input type="number" id="rm-price" min="0" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">אנשים</label><input type="number" id="rm-people" min="0" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">מחיר/ראש ₪</label><input type="number" id="rm-price" min="0" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">עלות חדר לנו ₪</label><input type="number" id="rm-cost" min="0" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:12px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">הערה</label><input id="rm-note" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-    <div id="rm-preview" style="background:#f5f3ef;border-radius:6px;padding:10px;font-size:13px;text-align:center;margin-bottom:14px"></div>
+    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:10px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">עלות חדר לנו ₪</label><input type="number" id="rm-cost" min="0" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:12px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">הערה</label><input id="rm-note" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+    <div id="rm-preview" style="background:#f1f4f9;border-radius:6px;padding:10px;font-size:13px;text-align:center;margin-bottom:14px"></div>
     <div style="display:flex;gap:8px">
-      <button onclick="saveRoomMap()" style="flex:1;padding:9px;background:#2d2a26;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">שמור</button>
+      <button onclick="saveRoomMap()" style="flex:1;padding:9px;background:#101936;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">שמור</button>
       <button onclick="closeRoomModal()" style="padding:9px 16px;background:transparent;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">ביטול</button>
     </div>
   </div>
@@ -824,40 +866,40 @@ textarea { resize: vertical; min-height: 70px; }
 
 <!-- ADD/EDIT CLIENT MODAL -->
 <div id="client-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);align-items:center;justify-content:center;z-index:300;padding:1rem">
-  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:400px;border:1px solid #e0ddd8;max-height:90vh;overflow-y:auto">
+  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:400px;border:1px solid #d8deea;max-height:90vh;overflow-y:auto">
     <div style="font-size:15px;font-weight:600;margin-bottom:16px" id="cl-modal-title">לקוח חדש</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-      <div style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:#a09890;text-transform:uppercase">שם חברה</label>
-        <input id="cl-name" placeholder="שם החברה" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">ח.פ.</label>
-        <input id="cl-hp" placeholder="מספר ח.פ." style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">סטטוס</label>
-        <select id="cl-status" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
+      <div style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">שם חברה</label>
+        <input id="cl-name" placeholder="שם החברה" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">ח.פ.</label>
+        <input id="cl-hp" placeholder="מספר ח.פ." style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">סטטוס</label>
+        <select id="cl-status" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
           <option value="active">פעיל</option>
           <option value="potential">פוטנציאלי</option>
           <option value="inactive">לא פעיל</option>
         </select></div>
     </div>
-    <div style="font-size:12px;font-weight:600;color:#a09890;text-transform:uppercase;margin:12px 0 8px">איש קשר ראשי</div>
+    <div style="font-size:12px;font-weight:600;color:#8a93ad;text-transform:uppercase;margin:12px 0 8px">איש קשר ראשי</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">שם</label>
-        <input id="cl-contact" placeholder="שם איש הקשר" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">טלפון</label>
-        <input id="cl-phone" placeholder="050-0000000" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-      <div style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:#a09890;text-transform:uppercase">אימייל</label>
-        <input id="cl-email" placeholder="email@company.com" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">שם</label>
+        <input id="cl-contact" placeholder="שם איש הקשר" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">טלפון</label>
+        <input id="cl-phone" placeholder="050-0000000" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px;grid-column:1/-1"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">אימייל</label>
+        <input id="cl-email" placeholder="email@company.com" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
     </div>
-    <div style="font-size:12px;font-weight:600;color:#a09890;text-transform:uppercase;margin:12px 0 8px">הנה"ח</div>
+    <div style="font-size:12px;font-weight:600;color:#8a93ad;text-transform:uppercase;margin:12px 0 8px">הנה"ח</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">שם</label>
-        <input id="cl-acc-name" placeholder="שם מנהל חשבונות" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">טלפון</label>
-        <input id="cl-acc-phone" placeholder="050-0000000" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">שם</label>
+        <input id="cl-acc-name" placeholder="שם מנהל חשבונות" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+      <div style="display:flex;flex-direction:column;gap:4px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">טלפון</label>
+        <input id="cl-acc-phone" placeholder="050-0000000" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
     </div>
-    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:14px"><label style="font-size:11px;color:#a09890;text-transform:uppercase">הערות</label>
-      <input id="cl-notes" placeholder="הערות נוספות" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+    <div style="display:flex;flex-direction:column;gap:4px;margin-bottom:14px"><label style="font-size:11px;color:#8a93ad;text-transform:uppercase">הערות</label>
+      <input id="cl-notes" placeholder="הערות נוספות" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
     <div style="display:flex;gap:8px">
-      <button onclick="saveClient()" style="flex:1;padding:9px;background:#2d2a26;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">שמור</button>
+      <button onclick="saveClient()" style="flex:1;padding:9px;background:#101936;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">שמור</button>
       <button onclick="document.getElementById('client-modal').style.display='none'" style="padding:9px 16px;background:transparent;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">ביטול</button>
     </div>
   </div>
@@ -1033,31 +1075,31 @@ textarea { resize: vertical; min-height: 70px; }
 
 <!-- MGMT TASK EDIT MODAL -->
 <div id="mgmt-edit-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);align-items:center;justify-content:center;z-index:300;padding:1rem">
-  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:420px;border:1px solid #e0ddd8">
+  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:420px;border:1px solid #d8deea">
     <div style="font-size:15px;font-weight:600;margin-bottom:16px">עריכת משימה ניהולית</div>
     <div class="form-group"><label>תיאור</label>
-      <input id="me-desc" placeholder="תיאור המשימה" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit;width:100%"></div>
+      <input id="me-desc" placeholder="תיאור המשימה" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit;width:100%"></div>
     <div class="form-grid three" style="margin:10px 0">
       <div class="form-group"><label>נכס</label>
-        <select id="me-prop" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
+        <select id="me-prop" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
           <option value="כללי">כללי</option><option value="לבנדה 32">לבנדה 32</option><option value="עזאי 38">עזאי 38</option>
           <option value="נתן הנביא 42">נתן הנביא 42</option><option value='הירקון 41 ב"ב'>הירקון 41 ב"ב</option><option value="חיים בר לב 104">חיים בר לב 104</option>
         </select></div>
       <div class="form-group"><label>אחריות</label>
-        <select id="me-owner" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
+        <select id="me-owner" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
           <option value="צביקה">צביקה</option><option value="רועי">רועי</option><option value="אוהד">אוהד</option><option value="יועד">יועד</option>
         </select></div>
       <div class="form-group"><label>עדיפות</label>
-        <select id="me-priority" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
+        <select id="me-priority" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit">
           <option value="urgent">דחוף</option>
           <option value="normal">רגיל</option>
           <option value="low">נמוך</option>
         </select></div>
     </div>
     <div class="form-group" style="margin-bottom:14px"><label>תאריך יעד</label>
-      <input type="date" id="me-due" style="background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit;width:100%"></div>
+      <input type="date" id="me-due" style="background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit;width:100%"></div>
     <div style="display:flex;gap:8px">
-      <button onclick="saveMgmtEdit()" style="flex:1;padding:9px;background:#2d2a26;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">שמור</button>
+      <button onclick="saveMgmtEdit()" style="flex:1;padding:9px;background:#101936;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">שמור</button>
       <button onclick="document.getElementById('mgmt-edit-modal').style.display='none'" style="padding:9px 16px;background:transparent;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">ביטול</button>
     </div>
   </div>
@@ -1140,7 +1182,7 @@ textarea { resize: vertical; min-height: 70px; }
       </select>
     </div>
     <div style="display:flex;gap:8px">
-      <button onclick="runLeadAI()" class="btn btn-sm" style="background:#7367c0;color:#fff">🤖 מצא התאמות</button>
+      <button onclick="runLeadAI()" class="btn btn-sm" style="background:#1e40d8;color:#fff">🤖 מצא התאמות</button>
       <button onclick="toggleLeadForm()" class="btn btn-primary btn-sm">+ ליד חדש</button>
     </div>
   </div>
@@ -1282,7 +1324,7 @@ textarea { resize: vertical; min-height: 70px; }
 
 <!-- MAX STOCK BRANCH MODAL -->
 <div id="ms-branch-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;z-index:400;padding:1rem;overflow-y:auto">
-  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:460px;border:1px solid #e0ddd8;margin:auto">
+  <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:460px;border:1px solid #d8deea;margin:auto">
     <div style="font-size:15px;font-weight:600;margin-bottom:16px" id="ms-modal-title">סניף חדש</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
       <div class="form-group" style="grid-column:1/-1"><label>שם הסניף / עיר *</label>
@@ -1320,13 +1362,13 @@ textarea { resize: vertical; min-height: 70px; }
     </div>
 
     <!-- תצוגה מקדימה של חישוב -->
-    <div id="ms-b-calc" style="background:#f5f3ef;border-radius:8px;padding:12px;margin-bottom:14px;font-size:13px"></div>
+    <div id="ms-b-calc" style="background:#f1f4f9;border-radius:8px;padding:12px;margin-bottom:14px;font-size:13px"></div>
 
     <div class="form-group" style="margin-bottom:14px"><label>הערות</label>
       <input id="ms-b-notes" placeholder="הערות נוספות"></div>
 
     <div style="display:flex;gap:8px">
-      <button onclick="saveMsBranch()" style="flex:1;padding:10px;background:#2d2a26;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500">💾 שמור</button>
+      <button onclick="saveMsBranch()" style="flex:1;padding:10px;background:#101936;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-family:inherit;font-weight:500">💾 שמור</button>
       <button onclick="document.getElementById('ms-branch-modal').style.display='none'" style="padding:10px 16px;background:transparent;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">ביטול</button>
     </div>
   </div>
@@ -1726,7 +1768,7 @@ function renderDashboard() {
   document.getElementById('dash-urgent-list').innerHTML = urgentTasks.length
     ? urgentTasks.map(t=>`
         <div style="display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--border)">
-          <div style="width:7px;height:7px;border-radius:50%;background:#c0655a;flex-shrink:0;margin-top:5px"></div>
+          <div style="width:7px;height:7px;border-radius:50%;background:#d63a3a;flex-shrink:0;margin-top:5px"></div>
           <div><div style="font-size:13px;color:var(--text)">${t.desc}</div>
           <div style="font-size:11px;color:var(--text3);margin-top:2px">${t.prop}${t.opener?' — '+t.opener:''}</div></div>
         </div>`).join('')
@@ -1735,7 +1777,7 @@ function renderDashboard() {
   renderRemindersDashboard();
   // Mgmt tasks
   const openMgmt = MGMT_TASKS.filter(t=>!t.done).slice(0,6);
-  const ownerColors2 = {'צביקה':'#7367c0','רועי':'#2d8a5e','אוהד':'#c07330','יועד':'#1a6fa8'};
+  const ownerColors2 = {'צביקה':'#1e40d8','רועי':'#0b8f63','אוהד':'#c07330','יועד':'#1a6fa8'};
   document.getElementById('dash-mgmt-list').innerHTML = openMgmt.length
     ? openMgmt.map(t=>`
         <div style="display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--border)">
@@ -1785,10 +1827,10 @@ function renderDashboard() {
   document.getElementById('dash-billing-list').innerHTML = billingRows.map(v=>`
     <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:0.5px solid var(--border);font-size:13px">
       <span style="color:var(--text);font-weight:500">${v.label}</span>
-      <span style="font-weight:600;color:#2d8a5e">${fmt(v.amount)} ₪</span>
+      <span style="font-weight:600;color:#0b8f63">${fmt(v.amount)} ₪</span>
     </div>`).join('')+
     `<div style="display:flex;justify-content:space-between;padding:8px 0;font-weight:600;font-size:13px;border-top:1px solid var(--border2);margin-top:4px">
-      <span>סה"כ לגבייה</span><span style="color:#2d8a5e">${fmt(totalBilling)} ₪</span>
+      <span>סה"כ לגבייה</span><span style="color:#0b8f63">${fmt(totalBilling)} ₪</span>
     </div>`;
 }
 
@@ -1942,7 +1984,7 @@ function renderTenantMap() {
         <div class="metric"><div class="metric-label">רווח גולמי</div><div class="metric-value ${profit>=0?'green':'red'}">${fmt(profit)} ₪</div></div>
         <div class="metric"><div class="metric-label">דיירים</div><div class="metric-value">${ppl}</div></div>
       </div>
-      <button onclick="openAddRoomModal()" style="margin-right:12px;padding:9px 16px;background:#2d2a26;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit;flex-shrink:0;white-space:nowrap">+ הוסף חדר</button>
+      <button onclick="openAddRoomModal()" style="margin-right:12px;padding:9px 16px;background:#101936;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit;flex-shrink:0;white-space:nowrap">+ הוסף חדר</button>
     </div>
     <div style="margin-bottom:12px">
       <select id="tenant-company-filter" onchange="renderTenantMap()" style="width:auto;font-size:13px;padding:6px 10px;border:0.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text)">
@@ -1972,10 +2014,10 @@ function renderTenantMap() {
 
   // Legend
   let html = '<div style="display:flex;gap:14px;margin-bottom:14px;flex-wrap:wrap">';
-  html += '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)"><div style="width:12px;height:12px;border-radius:3px;background:#a8d9be"></div>רווחי</div>';
+  html += '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)"><div style="width:12px;height:12px;border-radius:3px;background:#9fdcc0"></div>רווחי</div>';
   html += '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)"><div style="width:12px;height:12px;border-radius:3px;background:#f0d98a"></div>מדשדש</div>';
-  html += '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)"><div style="width:12px;height:12px;border-radius:3px;background:#e8b0aa"></div>הפסדי/ריק</div>';
-  html += '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)"><div style="width:12px;height:12px;border-radius:3px;background:#e8eaf6"></div>פיקס/שירות</div>';
+  html += '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)"><div style="width:12px;height:12px;border-radius:3px;background:#f3b8b8"></div>הפסדי/ריק</div>';
+  html += '<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)"><div style="width:12px;height:12px;border-radius:3px;background:#e6ecff"></div>פיקס/שירות</div>';
   html += '</div>';
 
   const floorNums = Object.keys(data.floors).map(Number).sort((a,b)=>a-b);
@@ -2007,15 +2049,15 @@ function buildRoomCard(propName, floor, room, bg, profitStr, incStr) {
   const noteHtml = room.note
     ? '<div style="font-size:10px;background:rgba(0,0,0,0.06);padding:2px 6px;border-radius:8px;color:#5a5a60;margin-top:4px;display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+room.note.slice(0,28)+(room.note.length>28?'\u2026':'')+'</div>'
     : '';
-  const peopleHtml = room.people > 0 ? '<div style="font-size:12px;color:#6b6560;margin-bottom:3px">'+room.people+' אנשים</div>' : '';
+  const peopleHtml = room.people > 0 ? '<div style="font-size:12px;color:#4b5675;margin-bottom:3px">'+room.people+' אנשים</div>' : '';
   const profitHtml = profitStr ? '<div style="font-size:12px;font-weight:600;color:'+bg.text+'">'+profitStr+'</div>' : '';
-  const incHtml = incStr ? '<div style="font-size:11px;color:#a09890">'+incStr+'</div>' : '';
+  const incHtml = incStr ? '<div style="font-size:11px;color:#8a93ad">'+incStr+'</div>' : '';
   return [
     '<div style="background:'+bg.bg+';border:1.5px solid '+bg.border+';border-radius:8px;padding:11px;position:relative;transition:transform 0.15s" onmouseover="this.style.transform=\'translateY(-2px)\'" onmouseout="this.style.transform=\'\'">'  ,
-    '<button onclick="event.stopPropagation();deleteMapRoom(\''+safeProp+'\','+floor+','+room.r+')" title="מחק חדר" style="position:absolute;top:6px;left:6px;background:rgba(184,90,80,0.12);border:none;border-radius:4px;cursor:pointer;font-size:11px;color:#b85a50;padding:2px 5px;line-height:1">✕</button>',
+    '<button onclick="event.stopPropagation();deleteMapRoom(\''+safeProp+'\','+floor+','+room.r+')" title="מחק חדר" style="position:absolute;top:6px;left:6px;background:rgba(184,90,80,0.12);border:none;border-radius:4px;cursor:pointer;font-size:11px;color:#d63a3a;padding:2px 5px;line-height:1">✕</button>',
     '<div onclick="editMapRoom(\''+safeProp+'\','+floor+','+room.r+')" style="cursor:pointer">',
-    '<div style="font-size:11px;font-weight:600;color:#a09890;margin-bottom:2px">חדר '+room.r+'</div>',
-    '<div style="font-size:13px;font-weight:600;color:#2d2a26;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(room.company||'ריק')+'</div>',
+    '<div style="font-size:11px;font-weight:600;color:#8a93ad;margin-bottom:2px">חדר '+room.r+'</div>',
+    '<div style="font-size:13px;font-weight:600;color:#101936;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(room.company||'ריק')+'</div>',
     peopleHtml, profitHtml, incHtml, noteHtml,
     '</div>',
     '</div>'
@@ -2024,16 +2066,16 @@ function buildRoomCard(propName, floor, room, bg, profitStr, incStr) {
 
 
 function getRoomBg(room, isFixed) {
-  if (room.company === 'שירות') return {bg:'#e8eaf6',border:'#7986cb',text:'#3949ab'}; // blue for service room
+  if (room.company === 'שירות') return {bg:'#e6ecff',border:'#7986cb',text:'#3949ab'}; // blue for service room
   if (isFixed) return {bg:'#eef0fb',border:'#c5caee',text:'#5a5fd4'};
   if (!room.company) {
-    if (room.note && room.note.includes('שיפוץ')) return {bg:'#f5eef8',border:'#d4a8e0',text:'#8a5aa0'};
-    return {bg:'#f0ede8',border:'#d8d4ce',text:'#a09890'};
+    if (room.note && room.note.includes('שיפוץ')) return {bg:'#eef2ff',border:'#d4a8e0',text:'#8a5aa0'};
+    return {bg:'#e9edf4',border:'#d8d4ce',text:'#8a93ad'};
   }
   const p = room.people * room.price - room.cost;
-  if (p > 500) return {bg:'#e8f5ef',border:'#a8d9be',text:'#2d8a5e'};
-  if (p >= -500) return {bg:'#fef9e7',border:'#f0d98a',text:'#a07830'};
-  return {bg:'#faeae8',border:'#e8b0aa',text:'#b85a50'};
+  if (p > 500) return {bg:'#e3f6ee',border:'#9fdcc0',text:'#0b8f63'};
+  if (p >= -500) return {bg:'#fef9e7',border:'#f0d98a',text:'#b7791f'};
+  return {bg:'#fdecec',border:'#f3b8b8',text:'#d63a3a'};
 }
 
 function editMapRoom(propRaw, floor, roomNum) {
@@ -2724,11 +2766,11 @@ function renderClients() {
       const statusLabel = c.status==='active'?'פעיל':c.status==='potential'?'פוטנציאלי':'לא פעיל';
       const initials = c.name.split(' ').map(w=>w[0]).join('').slice(0,2);
       const phoneLink = c.phone ? '<a href="tel:'+c.phone+'" style="color:inherit;text-decoration:none">📞 '+c.phone+'</a>' : '';
-      const activateBtn = c.status==='potential' ? '<button onclick="activateClient('+c.id+')" class="btn btn-sm" style="background:#e8f5ef;color:#2d8a5e;border-color:#a8d9be">הפוך לפעיל ✓</button>' : '';
+      const activateBtn = c.status==='potential' ? '<button onclick="activateClient('+c.id+')" class="btn btn-sm" style="background:#e3f6ee;color:#0b8f63;border-color:#9fdcc0">הפוך לפעיל ✓</button>' : '';
       return '<div class="card" style="padding:14px">' +
         '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">' +
           '<div style="display:flex;align-items:center;gap:10px">' +
-            '<div style="width:36px;height:36px;border-radius:50%;background:#ede9f8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#7367c0;flex-shrink:0">'+initials+'</div>' +
+            '<div style="width:36px;height:36px;border-radius:50%;background:#e6ecff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#1e40d8;flex-shrink:0">'+initials+'</div>' +
             '<div><div style="font-size:13px;font-weight:600;color:var(--text);line-height:1.3">'+c.name+'</div>' +
             (c.hp?'<div style="font-size:11px;color:var(--text3)">ח.פ. '+c.hp+'</div>':'') + '</div>' +
           '</div>' +
@@ -2961,12 +3003,12 @@ function renderAIAnalysis(text, snapshot) {
     action: extractSection(text, 'פעולה מיידית'),
   };
 
-  const profitColor = snapshot.netProfit >= 0 ? '#2d8a5e' : '#b85a50';
+  const profitColor = snapshot.netProfit >= 0 ? '#0b8f63' : '#d63a3a';
 
   document.getElementById('ai-results').innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:14px">
 
-      <div class="card" style="border-right:3px solid #7367c0">
+      <div class="card" style="border-right:3px solid #1e40d8">
         <div class="card-title">📊 סיכום מצב</div>
         <div style="font-size:13px;color:var(--text);line-height:1.7">${sections.summary||text.split('\n').slice(0,3).join('<br>')}</div>
         <div style="margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border);display:flex;gap:16px">
@@ -2975,12 +3017,12 @@ function renderAIAnalysis(text, snapshot) {
         </div>
       </div>
 
-      <div class="card" style="border-right:3px solid #e8b0aa">
+      <div class="card" style="border-right:3px solid #f3b8b8">
         <div class="card-title">🔴 בעיות עיקריות</div>
         <div style="font-size:13px;color:var(--text);line-height:1.8">${formatList(sections.problems)}</div>
       </div>
 
-      <div class="card" style="border-right:3px solid #a8d9be">
+      <div class="card" style="border-right:3px solid #9fdcc0">
         <div class="card-title">🟢 הזדמנויות לשיפור</div>
         <div style="font-size:13px;color:var(--text);line-height:1.8">${formatList(sections.opportunities)}</div>
       </div>
@@ -3065,7 +3107,7 @@ function renderAIChat() {
   container.innerHTML = aiChatHistory.map(m => {
     const isUser = m.role === 'user';
     return `<div style="display:flex;justify-content:${isUser?'flex-start':'flex-start'};gap:8px">
-      <div style="width:28px;height:28px;border-radius:50%;background:${isUser?'#ede9f8':'#e8f5ef'};display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">${isUser?'👤':'🤖'}</div>
+      <div style="width:28px;height:28px;border-radius:50%;background:${isUser?'#e6ecff':'#e3f6ee'};display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">${isUser?'👤':'🤖'}</div>
       <div style="background:${isUser?'var(--bg3)':'var(--bg2)'};border:0.5px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text);line-height:1.7;max-width:90%">${m.content.replace(/\n/g,'<br>')}</div>
     </div>`;
   }).join('');
@@ -3187,7 +3229,7 @@ function showSaveIndicator(msg) {
   if (!ind) {
     ind = document.createElement('div');
     ind.id = 'save-indicator';
-    ind.style.cssText = 'position:fixed;bottom:16px;left:16px;background:#2d2a26;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-family:inherit;z-index:9999;transition:opacity 0.3s;pointer-events:none';
+    ind.style.cssText = 'position:fixed;bottom:16px;left:16px;background:#101936;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-family:inherit;z-index:9999;transition:opacity 0.3s;pointer-events:none';
     document.body.appendChild(ind);
   }
   ind.textContent = msg;
@@ -3297,8 +3339,8 @@ function renderHistChart() {
       datasets: [
         { label: 'הכנסות', data: incomes, backgroundColor: 'rgba(52,211,153,0.7)', borderColor: '#34d399', borderWidth: 1 },
         { label: 'הוצאות נכסים', data: expenses, backgroundColor: 'rgba(248,113,113,0.7)', borderColor: '#f87171', borderWidth: 1 },
-        { label: 'הוצאות יועד', data: yoadExps, backgroundColor: 'rgba(184,135,58,0.7)', borderColor: '#b8873a', borderWidth: 1 },
-        { label: 'רווח נקי', data: profits, type: 'line', borderColor: '#8b7fd4', backgroundColor: 'rgba(139,127,212,0.1)', tension: 0.3, borderWidth: 2, pointRadius: 4 },
+        { label: 'הוצאות יועד', data: yoadExps, backgroundColor: 'rgba(184,135,58,0.7)', borderColor: '#b7791f', borderWidth: 1 },
+        { label: 'רווח נקי', data: profits, type: 'line', borderColor: '#2f5bff', backgroundColor: 'rgba(47,91,255,0.1)', tension: 0.3, borderWidth: 2, pointRadius: 4 },
       ]
     },
     options: {
@@ -3306,7 +3348,7 @@ function renderHistChart() {
       maintainAspectRatio: false,
       animation: { duration: 0 },
       plugins: {
-        legend: { position: 'top', labels: { font: { family: 'Heebo' } } },
+        legend: { position: 'top', labels: { font: { family: 'IBM Plex Sans Hebrew' } } },
         tooltip: { callbacks: { label: ctx => ctx.dataset.label+': '+Math.round(ctx.raw).toLocaleString('he-IL')+' ₪' } }
       },
       scales: {
@@ -3391,7 +3433,7 @@ function updateHistPreview() {
     document.getElementById('he-prev-expenses').textContent = expenses.toLocaleString('he-IL')+' ₪';
     const profEl = document.getElementById('he-prev-profit');
     profEl.textContent = (profit>=0?'+':'')+profit.toLocaleString('he-IL')+' ₪';
-    profEl.style.color = profit>=0?'#3a8a68':'#b85a50';
+    profEl.style.color = profit>=0?'#0b8f63':'#d63a3a';
   } else {
     prev.style.display='none';
   }
@@ -3449,7 +3491,7 @@ function renderHistExisting() {
         <div style="display:flex;gap:16px;align-items:center">
           <span class="green">${h.income.toLocaleString('he-IL')} ₪</span>
           <span class="red">${exp.toLocaleString('he-IL')} ₪</span>
-          <span style="font-weight:600;color:${profit>=0?'#3a8a68':'#b85a50'}">${profit>=0?'+':''}${profit.toLocaleString('he-IL')} ₪</span>
+          <span style="font-weight:600;color:${profit>=0?'#0b8f63':'#d63a3a'}">${profit>=0?'+':''}${profit.toLocaleString('he-IL')} ₪</span>
           <button onclick="loadHistEntry('${m}','${h.prop.replace(/"/g,'\\"')}')" class="btn btn-sm">ערוך</button>
           <button onclick="deleteHistEntry('${m}','${h.prop.replace(/"/g,'\\"')}')" class="btn btn-sm btn-danger">מחק</button>
         </div>
@@ -3574,7 +3616,7 @@ function renderHgExisting() {
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <div style="font-size:14px;font-weight:500">${getMonthLabel(m)}</div>
         <div style="display:flex;align-items:center;gap:10px">
-          <span style="font-weight:600;color:#b85a50" id="hg-total-${mid}">${total.toLocaleString('he-IL')} ₪</span>
+          <span style="font-weight:600;color:#d63a3a" id="hg-total-${mid}">${total.toLocaleString('he-IL')} ₪</span>
           <button onclick="toggleHgInlineEdit('${m}')" class="btn btn-sm">✏️ ערוך</button>
         </div>
       </div>
@@ -3736,7 +3778,7 @@ function renderQuarterly() {
     const completedMonths = q.months.length;
     const isPartial = completedMonths < 3;
 
-    html += `<div class="card" style="border-top:3px solid ${isProfit?'#a8d9be':'#e8b0aa'}">
+    html += `<div class="card" style="border-top:3px solid ${isProfit?'#9fdcc0':'#f3b8b8'}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
         <div>
           <div style="font-size:13px;font-weight:600">${getQuarterLabel(q)}</div>
@@ -3764,7 +3806,7 @@ function renderQuarterly() {
         </div>`:''}
         <div style="display:flex;justify-content:space-between;padding:6px 0;font-weight:600">
           <span>רווח נקי</span>
-          <span style="color:${isProfit?'#3a8a68':'#b85a50'};font-size:15px">${pl.net.toLocaleString('he-IL')} ₪</span>
+          <span style="color:${isProfit?'#0b8f63':'#d63a3a'};font-size:15px">${pl.net.toLocaleString('he-IL')} ₪</span>
         </div>
       </div>
 
@@ -3773,7 +3815,7 @@ function renderQuarterly() {
         ${PARTNERS.map(p=>`
           <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:13px">
             <span style="color:var(--text2)">${p}</span>
-            <span style="font-weight:600;color:${isProfit?'#3a8a68':'#b85a50'}">${Math.round(pl.perPartner).toLocaleString('he-IL')} ₪</span>
+            <span style="font-weight:600;color:${isProfit?'#0b8f63':'#d63a3a'}">${Math.round(pl.perPartner).toLocaleString('he-IL')} ₪</span>
           </div>`).join('')}
       </div>
     </div>`;
@@ -3839,11 +3881,11 @@ function renderPropsSheet() {
 
   propsToShow.forEach(prop => {
     const rows = [
-      { label: '📥 הכנסות',    key: 'income',   color: '#2d8a5e', bold: true },
-      { label: '🏠 שכירות',    key: 'rent',     color: '#b85a50' },
-      { label: '⚡ חשמל',      key: 'electric', color: '#b85a50' },
-      { label: '💧 מים',       key: 'water',    color: '#b85a50' },
-      { label: '🏛️ ארנונה',   key: 'arnona',   color: '#b85a50' },
+      { label: '📥 הכנסות',    key: 'income',   color: '#0b8f63', bold: true },
+      { label: '🏠 שכירות',    key: 'rent',     color: '#d63a3a' },
+      { label: '⚡ חשמל',      key: 'electric', color: '#d63a3a' },
+      { label: '💧 מים',       key: 'water',    color: '#d63a3a' },
+      { label: '🏛️ ארנונה',   key: 'arnona',   color: '#d63a3a' },
       { label: '📊 רווח גולמי', key: 'profit',  color: null, bold: true, calc: true },
     ];
 
@@ -3879,16 +3921,16 @@ function renderPropsSheet() {
 
       html += `<tr style="${rowBg}">
         <td style="padding:9px 14px;font-size:13px;color:var(--text2);border-bottom:0.5px solid var(--border);${row.bold?'font-weight:600':''}">
-          ${row.label}${anyEst?' <span style="font-size:10px;color:#e8a030" title="לפי דשבורד — הכנס נתוני אמת">≈</span>':''}
+          ${row.label}${anyEst?' <span style="font-size:10px;color:#f59e0b" title="לפי דשבורד — הכנס נתוני אמת">≈</span>':''}
         </td>
         ${vals.map(x => {
           if (!x || x.v===null) return `<td style="padding:9px 12px;text-align:center;font-size:13px;color:var(--text3);border-bottom:0.5px solid var(--border);border-right:0.5px solid var(--border)">—</td>`;
-          const c = row.calc ? (x.v>=0?'#2d8a5e':'#b85a50') : (row.color||'var(--text)');
+          const c = row.calc ? (x.v>=0?'#0b8f63':'#d63a3a') : (row.color||'var(--text)');
           const fw = row.bold ? 'font-weight:600' : '';
           const op = x.est ? 'opacity:0.75;font-style:italic' : '';
           return `<td style="padding:9px 12px;text-align:center;font-size:13px;color:${c};${fw};${op};border-bottom:0.5px solid var(--border);border-right:0.5px solid var(--border)">${x.v?Math.round(x.v).toLocaleString('he-IL')+' ₪'+(x.est?' ≈':''):'—'}</td>`;
         }).join('')}
-        <td style="padding:9px 12px;text-align:center;font-size:13px;font-weight:600;color:${row.calc?(total>=0?'#2d8a5e':'#b85a50'):(row.color||'var(--text)')};border-bottom:0.5px solid var(--border);background:var(--bg2)">
+        <td style="padding:9px 12px;text-align:center;font-size:13px;font-weight:600;color:${row.calc?(total>=0?'#0b8f63':'#d63a3a'):(row.color||'var(--text)')};border-bottom:0.5px solid var(--border);background:var(--bg2)">
           ${total?Math.round(total).toLocaleString('he-IL')+' ₪':'—'}
         </td>
       </tr>`;
@@ -3913,8 +3955,8 @@ function renderPropsSheet() {
         </tr></thead>
         <tbody><tr>
           <td style="padding:9px 14px;font-size:13px;color:var(--text2)">📋 הוצאות יועד</td>
-          ${yoadTotals.map(v=>`<td style="padding:9px 12px;text-align:center;font-size:13px;color:#b85a50;border-right:0.5px solid var(--border)">${v?v.toLocaleString('he-IL')+' ₪':'—'}</td>`).join('')}
-          <td style="padding:9px 12px;text-align:center;font-size:13px;font-weight:600;color:#b85a50;background:var(--bg2)">${yoadTotals.reduce((s,v)=>s+v,0).toLocaleString('he-IL')} ₪</td>
+          ${yoadTotals.map(v=>`<td style="padding:9px 12px;text-align:center;font-size:13px;color:#d63a3a;border-right:0.5px solid var(--border)">${v?v.toLocaleString('he-IL')+' ₪':'—'}</td>`).join('')}
+          <td style="padding:9px 12px;text-align:center;font-size:13px;font-weight:600;color:#d63a3a;background:var(--bg2)">${yoadTotals.reduce((s,v)=>s+v,0).toLocaleString('he-IL')} ₪</td>
         </tr></tbody>
       </table></div>
     </div>`;
@@ -4015,17 +4057,17 @@ function renderMgmtTasks() {
     return po[a.priority]-po[b.priority];
   });
 
-  const ownerColors = {'צביקה':'#7367c0','רועי':'#2d8a5e','אוהד':'#c07330','יועד':'#1a6fa8'};
-  const ownerBg    = {'צביקה':'#ede9f8','רועי':'#e8f5ef','אוהד':'#fff3e0','יועד':'#e3f2fd'};
+  const ownerColors = {'צביקה':'#1e40d8','רועי':'#0b8f63','אוהד':'#c07330','יועד':'#1a6fa8'};
+  const ownerBg    = {'צביקה':'#e6ecff','רועי':'#e3f6ee','אוהד':'#fff3e0','יועד':'#e3f2fd'};
   const prioColors = {urgent:'badge-red',normal:'badge-amber',low:'badge-green'};
   const prioLabels = {urgent:'דחוף',normal:'רגיל',low:'נמוך'};
   const today = new Date().toISOString().split('T')[0];
 
   document.getElementById('mgmt-board').innerHTML = sorted.length ? sorted.map(t => {
     const isOverdue = !t.done && t.due && t.due < today;
-    const ownerColor = ownerColors[t.owner]||'#6b6560';
+    const ownerColor = ownerColors[t.owner]||'#4b5675';
     const ownerBgColor = ownerBg[t.owner]||ownerColor+'22';
-    return `<div class="task-item ${t.done?'done':''}" style="${isOverdue?'border-right:3px solid #e8b0aa':''}">
+    return `<div class="task-item ${t.done?'done':''}" style="${isOverdue?'border-right:3px solid #f3b8b8':''}">
       <div class="priority-dot p-${t.priority}"></div>
       <div class="task-check ${t.done?'checked':''}" onclick="toggleMgmtDone(${t.id})"></div>
       <div class="task-body" style="flex:1">
@@ -4034,7 +4076,7 @@ function renderMgmtTasks() {
           <span class="badge ${prioColors[t.priority]}">${prioLabels[t.priority]}</span>
           <span style="background:${ownerBgColor};color:${ownerColor};padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600">${t.owner}</span>
           <span style="font-size:11px;color:var(--text3)">${t.prop}</span>
-          ${t.due?`<span style="font-size:11px;color:${isOverdue?'#b85a50':'var(--text3)'}">📅 ${t.due}${isOverdue?' (באיחור)':''}</span>`:''}
+          ${t.due?`<span style="font-size:11px;color:${isOverdue?'#d63a3a':'var(--text3)'}">📅 ${t.due}${isOverdue?' (באיחור)':''}</span>`:''}
         </div>
       </div>
       <div style="display:flex;gap:4px">
@@ -4324,7 +4366,7 @@ function getEmptyRooms() {
 async function runLeadAI() {
   const banner = document.getElementById('leads-ai-banner');
   banner.style.display='block';
-  banner.innerHTML = '<div class="card" style="border-right:3px solid #7367c0;padding:14px"><div style="color:var(--text2);font-size:13px">🤖 מנתח התאמות...</div></div>';
+  banner.innerHTML = '<div class="card" style="border-right:3px solid #1e40d8;padding:14px"><div style="color:var(--text2);font-size:13px">🤖 מנתח התאמות...</div></div>';
 
   const emptyRooms = getEmptyRooms();
   const activeLeads = LEADS.filter(l=>l.status==='new'||l.status==='warm');
@@ -4367,7 +4409,7 @@ ${activeLeads.map(l=>`• ${l.name} (${l.company||'ללא תאגיד'}) — ${LE
     text = text.replace(/```json|```/g,'').trim();
     const matches = JSON.parse(text);
 
-    banner.innerHTML = `<div class="card" style="border-right:3px solid #7367c0">
+    banner.innerHTML = `<div class="card" style="border-right:3px solid #1e40d8">
       <div class="card-title">🤖 התאמות AI — ${emptyRooms.length} חדרים פנויים</div>
       ${matches.map(m => {
         const lead = activeLeads.find(l=>l.name===m.lead_name)||{phone:'',name:m.lead_name};
@@ -4408,7 +4450,7 @@ function renderLeads() {
   const emptyRooms = getEmptyRooms().length;
 
   document.getElementById('leads-metrics').innerHTML = `
-    <div class="metric"><div class="metric-label">לידים פעילים</div><div class="metric-value" style="color:#e8a030">${active}</div></div>
+    <div class="metric"><div class="metric-label">לידים פעילים</div><div class="metric-value" style="color:#f59e0b">${active}</div></div>
     <div class="metric"><div class="metric-label">סה"כ לידים</div><div class="metric-value">${total}</div></div>
     <div class="metric"><div class="metric-label">חדרים פנויים</div><div class="metric-value ${emptyRooms>0?'amber':'green'}">${emptyRooms}</div></div>
     <div class="metric"><div class="metric-label">סגורים</div><div class="metric-value green">${LEADS.filter(l=>l.status==='closed').length}</div></div>
@@ -4422,7 +4464,7 @@ function renderLeads() {
   document.getElementById('leads-board').innerHTML = list.map(l => {
     const statusOpts = Object.entries(LEAD_STATUS_LABEL).map(([v,lab])=>
       `<option value="${v}" ${l.status===v?'selected':''}>${lab}</option>`).join('');
-    return `<div class="card" style="margin-bottom:10px;padding:14px;border-right:3px solid ${l.status==='new'?'#c0655a':l.status==='warm'?'#e8a030':l.status==='closed'?'#2d8a5e':'#aaa'}">
+    return `<div class="card" style="margin-bottom:10px;padding:14px;border-right:3px solid ${l.status==='new'?'#d63a3a':l.status==='warm'?'#f59e0b':l.status==='closed'?'#0b8f63':'#aaa'}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
         <div style="flex:1;min-width:200px">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
@@ -4536,7 +4578,7 @@ function renderDuduTasks() {
   const prioLabels = {urgent:'דחוף',normal:'רגיל',low:'נמוך'};
   document.getElementById('dudu-board').innerHTML = sorted.length ? sorted.map(t=>{
     const isOverdue = !t.done && t.due && t.due < today;
-    return `<div class="task-item ${t.done?'done':''}" style="${isOverdue?'border-right:3px solid #e8b0aa':''}">
+    return `<div class="task-item ${t.done?'done':''}" style="${isOverdue?'border-right:3px solid #f3b8b8':''}">
       <div class="priority-dot p-${t.priority}"></div>
       <div class="task-check ${t.done?'checked':''}" onclick="toggleDuduDone(${t.id})"></div>
       <div class="task-body" style="flex:1">
@@ -4544,7 +4586,7 @@ function renderDuduTasks() {
         <div class="task-meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
           <span class="badge ${prioColors[t.priority]}">${prioLabels[t.priority]}</span>
           <span style="font-size:11px;color:var(--text3)">${t.prop}</span>
-          ${t.due?`<span style="font-size:11px;color:${isOverdue?'#b85a50':'var(--text3)'}">📅 ${t.due}${isOverdue?' (באיחור)':''}</span>`:''}
+          ${t.due?`<span style="font-size:11px;color:${isOverdue?'#d63a3a':'var(--text3)'}">📅 ${t.due}${isOverdue?' (באיחור)':''}</span>`:''}
           ${t.note?`<span style="font-size:11px;color:var(--text3)">💬 ${t.note}</span>`:''}
         </div>
       </div>
@@ -4584,7 +4626,7 @@ function renderRemindersDashboard() {
     return;
   }
 
-  const ownerColors = {'צביקה':'#7367c0','רועי':'#2d8a5e','אוהד':'#c07330','יועד':'#1a6fa8'};
+  const ownerColors = {'צביקה':'#1e40d8','רועי':'#0b8f63','אוהד':'#c07330','יועד':'#1a6fa8'};
 
   let html = Object.entries(byOwner).map(([owner, tasks])=>{
     const urgent = tasks.filter(t=>t.priority==='urgent').length;
@@ -4804,9 +4846,9 @@ function renderInvTrack() {
     '</div>';
 
   document.getElementById('invtrack-summary').innerHTML =
-    '<span style="color:#2d8a5e;font-weight:600">'+paidCount+'/'+totalCount+' שולמו</span> · ' +
-    '<span style="color:#e8a030">'+(issuedCount-paidCount)+' ממתינים</span> · ' +
-    '<span style="color:#b85a50">'+(totalCount-issuedCount)+' לא יצאו</span>';
+    '<span style="color:#0b8f63;font-weight:600">'+paidCount+'/'+totalCount+' שולמו</span> · ' +
+    '<span style="color:#f59e0b">'+(issuedCount-paidCount)+' ממתינים</span> · ' +
+    '<span style="color:#d63a3a">'+(totalCount-issuedCount)+' לא יצאו</span>';
 
   if(!rows.length) {
     document.getElementById('invtrack-board').innerHTML = summaryCards + '<div style="text-align:center;padding:2rem;color:var(--text3)">אין נתונים</div>';
@@ -4831,19 +4873,19 @@ function renderInvTrack() {
     var sc = encodeURIComponent(r.client);
     html += '<tr style="border-bottom:0.5px solid var(--border)">' +
       '<td style="padding:10px 14px;font-size:13px;font-weight:500">'+r.client+'</td>' +
-      '<td style="padding:10px 14px;text-align:center;font-size:13px;font-weight:600;color:#2d8a5e">'+fmt(r.amount||0)+' ₪</td>' +
+      '<td style="padding:10px 14px;text-align:center;font-size:13px;font-weight:600;color:#0b8f63">'+fmt(r.amount||0)+' ₪</td>' +
       '<td style="padding:10px 14px;text-align:center">' +
         '<button onclick="toggleInvIssuedByEl(this)" data-month="'+r.month+'" data-client="'+sc+'" '+
           'style="padding:5px 12px;border:none;border-radius:20px;cursor:pointer;font-size:12px;font-weight:600;'+
-          'background:'+(r.issued?'#e8f5ef':'#faeae8')+';color:'+(r.issued?'#2d8a5e':'#b85a50')+'">'+
+          'background:'+(r.issued?'#e3f6ee':'#fdecec')+';color:'+(r.issued?'#0b8f63':'#d63a3a')+'">'+
           (r.issued?'✅ יצאה':'❌ לא יצאה')+'</button>' +
         (r.issuedDate?'<div style="font-size:10px;color:var(--text3);margin-top:2px">'+r.issuedDate+'</div>':'') +
       '</td>' +
-      '<td style="padding:10px 14px;text-align:center;font-size:13px;font-weight:600;color:#2d8a5e">' +
+      '<td style="padding:10px 14px;text-align:center;font-size:13px;font-weight:600;color:#0b8f63">' +
         (paid>0?fmt(paid)+' ₪':'—') +
         (r.paidDate?'<div style="font-size:10px;color:var(--text3)">'+r.paidDate+'</div>':'') +
       '</td>' +
-      '<td style="padding:10px 14px;text-align:center;font-size:13px;font-weight:600;color:'+(remaining>0?'#b85a50':'#2d8a5e')+'">' +
+      '<td style="padding:10px 14px;text-align:center;font-size:13px;font-weight:600;color:'+(remaining>0?'#d63a3a':'#0b8f63')+'">' +
         (remaining>0?fmt(remaining)+' ₪':'✅') +
       '</td>' +
       '<td style="padding:10px 14px;text-align:center">' +
@@ -4885,26 +4927,26 @@ function openInvEditModal(month, client) {
   modal.id = 'inv-edit-modal';
   modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:500;padding:1rem';
   modal.innerHTML = `
-    <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:380px;border:1px solid #e0ddd8">
+    <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:380px;border:1px solid #d8deea">
       <div style="font-size:15px;font-weight:600;margin-bottom:16px">${rec?'עריכת חשבונית':'הוסף חשבונית ידנית'}</div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
-        <div><label style="font-size:11px;color:#a09890;text-transform:uppercase;display:block;margin-bottom:4px">שם לקוח</label>
-          <input id="inv-edit-client" value="${rec?rec.client:''}" placeholder="שם הלקוח / תאגיד" style="width:100%;background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-        <div><label style="font-size:11px;color:#a09890;text-transform:uppercase;display:block;margin-bottom:4px">סכום לחיוב ₪</label>
-          <input type="number" id="inv-edit-amount" value="${rec?rec.amount||0:''}" placeholder="0" style="width:100%;background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
-        <div><label style="font-size:11px;color:#a09890;text-transform:uppercase;display:block;margin-bottom:4px">סכום ששולם ₪</label>
-          <input type="number" id="inv-edit-paid" value="${rec?rec.paidAmount||0:0}" placeholder="0" style="width:100%;background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+        <div><label style="font-size:11px;color:#8a93ad;text-transform:uppercase;display:block;margin-bottom:4px">שם לקוח</label>
+          <input id="inv-edit-client" value="${rec?rec.client:''}" placeholder="שם הלקוח / תאגיד" style="width:100%;background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+        <div><label style="font-size:11px;color:#8a93ad;text-transform:uppercase;display:block;margin-bottom:4px">סכום לחיוב ₪</label>
+          <input type="number" id="inv-edit-amount" value="${rec?rec.amount||0:''}" placeholder="0" style="width:100%;background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+        <div><label style="font-size:11px;color:#8a93ad;text-transform:uppercase;display:block;margin-bottom:4px">סכום ששולם ₪</label>
+          <input type="number" id="inv-edit-paid" value="${rec?rec.paidAmount||0:0}" placeholder="0" style="width:100%;background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
         <div style="display:flex;align-items:center;gap:10px">
           <label style="font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px">
             <input type="checkbox" id="inv-edit-issued" ${rec&&rec.issued?'checked':''} style="width:16px;height:16px">
             חשבונית יצאה ✅
           </label>
         </div>
-        <div><label style="font-size:11px;color:#a09890;text-transform:uppercase;display:block;margin-bottom:4px">הערה</label>
-          <input id="inv-edit-note" value="${rec&&rec.note?rec.note:''}" placeholder="הערה אופציונלית" style="width:100%;background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
+        <div><label style="font-size:11px;color:#8a93ad;text-transform:uppercase;display:block;margin-bottom:4px">הערה</label>
+          <input id="inv-edit-note" value="${rec&&rec.note?rec.note:''}" placeholder="הערה אופציונלית" style="width:100%;background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px;font-family:inherit"></div>
       </div>
       <div style="display:flex;gap:8px">
-        <button onclick="saveInvEditModal('${month}','${client?encodeURIComponent(client):''}')" style="flex:1;padding:9px;background:#2d2a26;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">שמור</button>
+        <button onclick="saveInvEditModal('${month}','${client?encodeURIComponent(client):''}')" style="flex:1;padding:9px;background:#101936;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">שמור</button>
         <button onclick="document.getElementById('inv-edit-modal').remove()" style="padding:9px 16px;background:transparent;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">ביטול</button>
       </div>
     </div>`;
@@ -5076,7 +5118,7 @@ async function processInvoice(input) {
     if (parsed.date) document.getElementById('ef-date').value = parsed.date;
 
     status.textContent = '✅ פרטים חולצו — בדוק ושמור';
-    status.style.color = '#2d8a5e';
+    status.style.color = '#0b8f63';
 
     // Show preview
     if (isImage) {
@@ -5089,7 +5131,7 @@ async function processInvoice(input) {
 
   } catch(e) {
     status.textContent = '❌ שגיאה: ' + e.message;
-    status.style.color = '#b85a50';
+    status.style.color = '#d63a3a';
     console.error('Invoice processing error:', e);
   }
   
@@ -5170,11 +5212,11 @@ function showBackupsModal() {
         <div style="font-size:13px;font-weight:600">${b.date}</div>
         <div style="font-size:11px;color:var(--text3)">${b.savedAt ? new Date(b.savedAt).toLocaleString('he-IL') : ''} · ${Math.round((b.size||0)/1024)}KB</div>
       </div>
-      <button onclick="restoreBackup('${b.key}')" class="btn btn-sm" style="background:#e8f5ef;color:#2d8a5e;border-color:#a8d9be">שחזר</button>
+      <button onclick="restoreBackup('${b.key}')" class="btn btn-sm" style="background:#e3f6ee;color:#0b8f63;border-color:#9fdcc0">שחזר</button>
     </div>`).join('') : '<div style="padding:1rem;text-align:center;color:var(--text3)">אין גיבויים עדיין</div>';
   
   modal.innerHTML = `
-    <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:420px;border:1px solid #e0ddd8;max-height:80vh;overflow-y:auto">
+    <div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:420px;border:1px solid #d8deea;max-height:80vh;overflow-y:auto">
       <div style="font-size:15px;font-weight:600;margin-bottom:4px">🗄️ גיבויים יומיים</div>
       <div style="font-size:12px;color:var(--text2);margin-bottom:16px">נשמרים אוטומטית כל יום — 7 ימים אחרונים</div>
       ${rows}
@@ -5206,7 +5248,7 @@ function updateRoomPreview(){
   const price=parseInt(document.getElementById('rm-price').value)||0;
   const cost=parseInt(document.getElementById('rm-cost').value)||0;
   const inc=people*price, p=inc-cost;
-  const col=p>500?'#2d8a5e':p>=-500?'#a07830':'#b85a50';
+  const col=p>500?'#0b8f63':p>=-500?'#b7791f':'#d63a3a';
   const el=document.getElementById('rm-preview');
   if(el) el.innerHTML=`הכנסה: <strong>${Math.round(inc).toLocaleString('he-IL')} ₪</strong> | עלות: <strong>${Math.round(cost).toLocaleString('he-IL')} ₪</strong> | <span style="color:${col};font-weight:600">רווח: ${p>=0?'+':''}${Math.round(p).toLocaleString('he-IL')} ₪</span>`;
 }
@@ -5349,9 +5391,9 @@ function addFoundItem() {
   const div = document.createElement('div');
   div.style.cssText = 'display:flex;align-items:center;gap:8px';
   div.innerHTML = `
-    <div style="width:20px;height:20px;border-radius:5px;border:1.5px solid #4a9e7a;background:#4a9e7a;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;flex-shrink:0">✓</div>
-    <input placeholder="תאר מה נמצא / מה נעשה..." style="flex:1;background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit" data-found="${idx}">
-    <button onclick="this.parentElement.remove()" style="background:none;border:none;color:#b85a50;cursor:pointer;font-size:16px;padding:0 4px;flex-shrink:0">✕</button>`;
+    <div style="width:20px;height:20px;border-radius:5px;border:1.5px solid #0b8f63;background:#0b8f63;display:flex;align-items:center;justify-content:center;color:white;font-size:11px;flex-shrink:0">✓</div>
+    <input placeholder="תאר מה נמצא / מה נעשה..." style="flex:1;background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit" data-found="${idx}">
+    <button onclick="this.parentElement.remove()" style="background:none;border:none;color:#d63a3a;cursor:pointer;font-size:16px;padding:0 4px;flex-shrink:0">✕</button>`;
   list.appendChild(div);
   div.querySelector('input').focus();
 }
@@ -5367,32 +5409,32 @@ function addOpenedTask() {
   
   const div = document.createElement('div');
   div.dataset.taskIdx = idx;
-  div.style.cssText = 'background:#fff8f8;border:1px solid #f0c0bb;border-radius:8px;padding:10px;margin-bottom:6px';
+  div.style.cssText = 'background:#fff8f8;border:1px solid #f3b8b8;border-radius:8px;padding:10px;margin-bottom:6px';
   
   // Row 1: תיאור + כפתור מחיקה
   // Row 2: אחראי + עדיפות + תאריך יעד
   div.innerHTML = 
     '<div style="display:flex;gap:6px;margin-bottom:7px;align-items:center">'+
       '<input placeholder="תיאור המשימה/תקלה..." '+
-        'style="flex:1;background:#fff;border:1px solid #f0c0bb;border-radius:5px;padding:7px 10px;font-size:13px;font-family:inherit" '+
+        'style="flex:1;background:#fff;border:1px solid #f3b8b8;border-radius:5px;padding:7px 10px;font-size:13px;font-family:inherit" '+
         'data-task="'+idx+'">'+
-      '<button onclick="vmRemoveTask(this)" style="background:none;border:none;color:#b85a50;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0">✕</button>'+
+      '<button onclick="vmRemoveTask(this)" style="background:none;border:none;color:#d63a3a;cursor:pointer;font-size:18px;line-height:1;flex-shrink:0">✕</button>'+
     '</div>'+
     '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">'+
-      '<select style="flex:1;min-width:130px;background:#fff;border:1px solid #f0c0bb;border-radius:5px;padding:6px 8px;font-size:12px;font-family:inherit" data-handler="'+idx+'">'+
+      '<select style="flex:1;min-width:130px;background:#fff;border:1px solid #f3b8b8;border-radius:5px;padding:6px 8px;font-size:12px;font-family:inherit" data-handler="'+idx+'">'+
         '<option value="yoad">👷 יועד</option>'+
         '<option value="dudu">🔧 דודו</option>'+
         '<option value="taagid">🏢 תאגיד</option>'+
       '</select>'+
-      '<select style="background:#fff;border:1px solid #f0c0bb;border-radius:5px;padding:6px 8px;font-size:12px;cursor:pointer;font-family:inherit" data-pri="'+idx+'">'+
+      '<select style="background:#fff;border:1px solid #f3b8b8;border-radius:5px;padding:6px 8px;font-size:12px;cursor:pointer;font-family:inherit" data-pri="'+idx+'">'+
         '<option value="urgent">🔴 דחוף</option>'+
         '<option value="normal" selected>🟡 רגיל</option>'+
         '<option value="low">🟢 נמוך</option>'+
       '</select>'+
-      '<input type="date" style="background:#fff;border:1px solid #f0c0bb;border-radius:5px;padding:6px 8px;font-size:12px;font-family:inherit" data-due="'+idx+'">'+
+      '<input type="date" style="background:#fff;border:1px solid #f3b8b8;border-radius:5px;padding:6px 8px;font-size:12px;font-family:inherit" data-due="'+idx+'">'+
     '</div>'+
     '<div id="vm-taagid-row-'+idx+'" style="display:none;margin-top:6px">'+
-      '<select style="width:100%;background:#fff;border:1px solid #f0c0bb;border-radius:5px;padding:6px 8px;font-size:12px;font-family:inherit;box-sizing:border-box" data-taagid="'+idx+'">'+
+      '<select style="width:100%;background:#fff;border:1px solid #f3b8b8;border-radius:5px;padding:6px 8px;font-size:12px;font-family:inherit;box-sizing:border-box" data-taagid="'+idx+'">'+
         '<option value="">בחר תאגיד...</option>'+clientOpts+
       '</select>'+
     '</div>';
@@ -5537,8 +5579,8 @@ function renderVisits() {
   });
   list.sort((a,b)=>b.date.localeCompare(a.date)||(b.time||'').localeCompare(a.time||''));
 
-  const whoColors = {יועד:'#1a6fa8',דודו:'#8b4513',צביקה:'#7367c0',רועי:'#2d8a5e',אוהד:'#c07330'};
-  const whoBg = {יועד:'#e3f2fd',דודו:'#fdf3e7',צביקה:'#ede9f8',רועי:'#e8f5ef',אוהד:'#fff3e0'};
+  const whoColors = {יועד:'#1a6fa8',דודו:'#8b4513',צביקה:'#1e40d8',רועי:'#0b8f63',אוהד:'#c07330'};
+  const whoBg = {יועד:'#e3f2fd',דודו:'#fdf3e7',צביקה:'#e6ecff',רועי:'#e3f6ee',אוהד:'#fff3e0'};
 
   if(!list.length) {
     document.getElementById('visits-board').innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text3)">אין ביקורים רשומים — לחץ + ביקור חדש</div>';
@@ -5570,7 +5612,7 @@ function renderVisits() {
             ${relTasks.length?`<div style="margin-top:8px;padding-top:8px;border-top:0.5px solid var(--border)">
               <div style="font-size:11px;color:var(--text3);margin-bottom:4px">משימות שנפתחו:</div>
               ${relTasks.map(t=>`<div style="font-size:12px;display:flex;align-items:center;gap:6px;padding:3px 0">
-                <span style="width:8px;height:8px;border-radius:50%;background:${t.status==='done'?'#2d8a5e':'#e8a030'};flex-shrink:0"></span>
+                <span style="width:8px;height:8px;border-radius:50%;background:${t.status==='done'?'#0b8f63':'#f59e0b'};flex-shrink:0"></span>
                 <span style="${t.status==='done'?'text-decoration:line-through;color:var(--text3)':''}">${t.desc}</span>
               </div>`).join('')}
             </div>`:''}
@@ -5715,10 +5757,10 @@ function renderTasksBoard() {
     return (po[a.priority]||1)-(po[b.priority]||1);
   });
 
-  const whoColors = {יועד:'#1a6fa8',דודו:'#8b4513',צביקה:'#7367c0',רועי:'#2d8a5e',אוהד:'#c07330'};
-  const whoBg = {יועד:'#e3f2fd',דודו:'#fdf3e7',צביקה:'#ede9f8',רועי:'#e8f5ef',אוהד:'#fff3e0'};
-  const prioBg = {urgent:'#faeae8',normal:'#fff3e0',low:'#e8f5ef'};
-  const prioColor = {urgent:'#b85a50',normal:'#e8a030',low:'#2d8a5e'};
+  const whoColors = {יועד:'#1a6fa8',דודו:'#8b4513',צביקה:'#1e40d8',רועי:'#0b8f63',אוהד:'#c07330'};
+  const whoBg = {יועד:'#e3f2fd',דודו:'#fdf3e7',צביקה:'#e6ecff',רועי:'#e3f6ee',אוהד:'#fff3e0'};
+  const prioBg = {urgent:'#fdecec',normal:'#fff3e0',low:'#e3f6ee'};
+  const prioColor = {urgent:'#d63a3a',normal:'#f59e0b',low:'#0b8f63'};
   const prioLabel = {urgent:'🔴 דחוף',normal:'🟡 רגיל',low:'🟢 נמוך'};
   const today = new Date().toISOString().split('T')[0];
 
@@ -5735,9 +5777,9 @@ function renderTasksBoard() {
     const loc = [t.prop!=='כללי'?t.prop:'', t.floor?'ק'+t.floor:'', t.room?'ח'+t.room:''].filter(Boolean).join(' · ');
     const isOverdue = t.due && t.due < today && t.status!=='done';
     const isDone = t.status==='done';
-    return `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;${isDone?'opacity:0.5':''}${isOverdue?';border-right:3px solid #b85a50':''}">
+    return `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;${isDone?'opacity:0.5':''}${isOverdue?';border-right:3px solid #d63a3a':''}">
       <div style="display:flex;align-items:flex-start;gap:10px">
-        <div onclick="toggleOpsTask(${JSON.stringify(t.id)})" style="width:20px;height:20px;border-radius:5px;border:1.5px solid ${isDone?'#2d8a5e':prioColor[t.priority]||'#aaa'};background:${isDone?'#2d8a5e':'transparent'};cursor:pointer;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px">${isDone?'✓':''}</div>
+        <div onclick="toggleOpsTask(${JSON.stringify(t.id)})" style="width:20px;height:20px;border-radius:5px;border:1.5px solid ${isDone?'#0b8f63':prioColor[t.priority]||'#aaa'};background:${isDone?'#0b8f63':'transparent'};cursor:pointer;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px">${isDone?'✓':''}</div>
         <div style="flex:1">
           <div style="font-size:13px;color:var(--text);margin-bottom:5px;${isDone?'text-decoration:line-through':''}">${t.desc}</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -5745,8 +5787,8 @@ function renderTasksBoard() {
             <span style="background:${whoBg[t.who]||'#eee'};color:${whoColors[t.who]||'#333'};padding:2px 7px;border-radius:10px;font-size:11px;font-weight:600">${t.who}</span>
             <span style="background:${prioBg[t.priority]||'#eee'};color:${prioColor[t.priority]||'#333'};padding:2px 7px;border-radius:10px;font-size:11px">${prioLabel[t.priority]||''}</span>
             <span style="font-size:11px;color:var(--text3)">📅 ${(t.createdAt||'').split('T')[0]||''}</span>
-            ${t.status==='done'&&t.closedAt?`<span style="font-size:11px;color:#2d8a5e">✅ נסגר ${t.closedAt}</span>`:''}
-            ${t.due&&t.status!=='done'?`<span style="font-size:11px;color:${isOverdue?'#b85a50':'var(--text3)'}">${isOverdue?'⚠️ יעד: ':'יעד: '}${t.due}</span>`:''}
+            ${t.status==='done'&&t.closedAt?`<span style="font-size:11px;color:#0b8f63">✅ נסגר ${t.closedAt}</span>`:''}
+            ${t.due&&t.status!=='done'?`<span style="font-size:11px;color:${isOverdue?'#d63a3a':'var(--text3)'}">${isOverdue?'⚠️ יעד: ':'יעד: '}${t.due}</span>`:''}
           </div>
         </div>
         ${t._src==='ops'?`<div style="display:flex;gap:4px;flex-shrink:0">
@@ -5820,7 +5862,7 @@ function previewReport() {
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <div style="font-size:14px;font-weight:600">תצוגה מקדימה</div>
         <div style="display:flex;gap:8px">
-          <button onclick="copyReport()" class="btn btn-sm" style="background:#e8f5ef;color:#2d8a5e">📋 העתק</button>
+          <button onclick="copyReport()" class="btn btn-sm" style="background:#e3f6ee;color:#0b8f63">📋 העתק</button>
           <button onclick="whatsappReport('${prop}')" class="btn btn-sm" style="background:#25d366;color:#fff">📱 WhatsApp</button>
         </div>
       </div>
@@ -5829,7 +5871,7 @@ function previewReport() {
         <div class="metric"><div class="metric-label">משימות פתוחות</div><div class="metric-value ${openTasks.length>0?'red':''}">${openTasks.length}</div></div>
         <div class="metric"><div class="metric-label">טופל</div><div class="metric-value green">${doneTasks.length}</div></div>
       </div>
-      <textarea id="report-text" style="width:100%;min-height:200px;background:#f5f3ef;border:1px solid var(--border);border-radius:6px;padding:12px;font-size:13px;font-family:inherit;resize:vertical;direction:rtl">${reportText}</textarea>
+      <textarea id="report-text" style="width:100%;min-height:200px;background:#f1f4f9;border:1px solid var(--border);border-radius:6px;padding:12px;font-size:13px;font-family:inherit;resize:vertical;direction:rtl">${reportText}</textarea>
     </div>`;
 }
 
@@ -5958,9 +6000,9 @@ function renderWeeklyReportButtons() {
       const client = CLIENTS.find(c=>c.name===name);
       const count = OPS_TASKS.filter(t=>t.status!=='done'&&t.taagid===name).length;
       const phone = client ? client.phone : 'לא רשום';
-      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#ede9f8;border-radius:8px;border:1px solid #c5b8e8">
-        <div><div style="font-weight:600;color:#7367c0">🏢 ${name}</div><div style="font-size:12px;color:#555">${count} משימות · ${phone}</div></div>
-        <button onclick="sendToHandler('taagid','${name.replace(/'/g,"\'")}','')" style="background:#7367c0;color:#fff;border:none;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:13px;font-family:inherit">📱 שלח</button>
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#e6ecff;border-radius:8px;border:1px solid #c5b8e8">
+        <div><div style="font-weight:600;color:#1e40d8">🏢 ${name}</div><div style="font-size:12px;color:#555">${count} משימות · ${phone}</div></div>
+        <button onclick="sendToHandler('taagid','${name.replace(/'/g,"\'")}','')" style="background:#1e40d8;color:#fff;border:none;border-radius:6px;padding:8px 14px;cursor:pointer;font-size:13px;font-family:inherit">📱 שלח</button>
       </div>`;
     }).join('')}
     ${!yoadCount&&!duduCount&&!taagidim.length?'<div style="text-align:center;padding:2rem;color:var(--text3)">אין משימות פתוחות לשליחה 🎉</div>':''}
@@ -6041,11 +6083,11 @@ function renderVisitsWeeklyDash() {
     if(isFixed) {
       // Fixed: visited at least once = 100%
       pct = visitedCount >= 1 ? 100 : 0;
-      color = pct===100?'#2d8a5e':'#b85a50';
+      color = pct===100?'#0b8f63':'#d63a3a';
       badge = pct===100?'✅':'❌';
     } else {
       pct = Math.min(100, Math.round((visitedCount/totalRooms)*100));
-      color = pct>=100?'#2d8a5e':pct>=50?'#e8a030':'#b85a50';
+      color = pct>=100?'#0b8f63':pct>=50?'#f59e0b':'#d63a3a';
       badge = pct>=100?'✅':pct>=50?'🟡':'❌';
     }
     
@@ -6085,11 +6127,11 @@ function renderVisitsWeeklyDash() {
       '</div>'+
       (unvisited.length?
         '<div id="'+rowId+'" style="display:none;padding:8px 12px 12px;background:#fff8f8;border:1px solid #fde0dd;border-radius:8px;margin-bottom:8px">'+
-          '<div style="font-size:11px;color:#b85a50;font-weight:600;margin-bottom:6px">'+remaining+' חדרים שנותר לבקר:</div>'+
+          '<div style="font-size:11px;color:#d63a3a;font-weight:600;margin-bottom:6px">'+remaining+' חדרים שנותר לבקר:</div>'+
           '<div style="display:flex;flex-wrap:wrap;gap:6px">'+
             unvisited.map(function(r){
               var label = r.isService?'שירות':r.isEmpty?'ריק':(r.company||'').slice(0,8);
-              return '<span style="background:#fff;border:1px solid #f0c0bb;border-radius:6px;padding:3px 8px;font-size:12px;color:#b85a50">ק'+r.floor+'/ח'+r.room+'<br><span style="font-size:10px;color:#888">'+label+'</span></span>';
+              return '<span style="background:#fff;border:1px solid #f3b8b8;border-radius:6px;padding:3px 8px;font-size:12px;color:#d63a3a">ק'+r.floor+'/ח'+r.room+'<br><span style="font-size:10px;color:#888">'+label+'</span></span>';
             }).join('')+
           '</div>'+
         '</div>':'')+
@@ -6226,8 +6268,8 @@ function renderMaxStock() {
     '<div class="metric"><div class="metric-label">הכנסה פוטנציאלית</div><div class="metric-value green">'+Math.round(totalIncome).toLocaleString('he-IL')+' ₪</div><div class="metric-sub">לפני הוצאות</div></div>'+
     '<div class="metric"><div class="metric-label">תעריף לפועל</div><div class="metric-value">'+s.rate.toLocaleString('he-IL')+' ₪</div></div>';
 
-  var prioColors = {urgent:'#b85a50',normal:'#e8a030',low:'#2d8a5e'};
-  var prioBg = {urgent:'#faeae8',normal:'#fff3e0',low:'#e8f5ef'};
+  var prioColors = {urgent:'#d63a3a',normal:'#f59e0b',low:'#0b8f63'};
+  var prioBg = {urgent:'#fdecec',normal:'#fff3e0',low:'#e3f6ee'};
   var prioLabel = {urgent:'🔴 דחוף',normal:'🟡 רגיל',low:'🟢 נמוך'};
 
   // Build grid of small cards
@@ -6254,8 +6296,8 @@ function renderMaxStock() {
     if(bestOffer) {
       var net = income - utilities - bestOffer.rent;
       var netPct = total>0 ? Math.round(net/income*100) : 0;
-      offerBadge = '<div style="margin-top:6px;padding:5px 8px;background:'+(net>0?'#e8f5ef':'#faeae8')+';border-radius:6px;font-size:11px">'+
-        '<span style="font-weight:600;color:'+(net>0?'#2d8a5e':'#b85a50')+'">'+
+      offerBadge = '<div style="margin-top:6px;padding:5px 8px;background:'+(net>0?'#e3f6ee':'#fdecec')+';border-radius:6px;font-size:11px">'+
+        '<span style="font-weight:600;color:'+(net>0?'#0b8f63':'#d63a3a')+'">'+
         (net>0?'✅':'⚠️')+' רווח '+net.toLocaleString('he-IL')+' ₪ ('+netPct+'%)</span>'+
         ' · '+offers.length+' הצעות'+
       '</div>';
@@ -6286,7 +6328,7 @@ function renderMaxStock() {
         '</div>'+
         '<div style="display:flex;gap:4px">'+
           '<button onclick="openMsOfferModal('+b.id+')" title="הוסף הצעת דירה" '+
-            'style="background:#e8f5ef;color:#2d8a5e;border:none;border-radius:5px;padding:3px 7px;cursor:pointer;font-size:12px">🏠+</button>'+
+            'style="background:#e3f6ee;color:#0b8f63;border:none;border-radius:5px;padding:3px 7px;cursor:pointer;font-size:12px">🏠+</button>'+
           '<button onclick="openMsBranchModal('+b.id+')" class="btn btn-sm" style="padding:2px 6px;font-size:11px">✏️</button>'+
           '<button onclick="deleteMsBranch('+b.id+')" class="btn btn-sm btn-danger" style="padding:2px 6px;font-size:11px">✕</button>'+
         '</div>'+
@@ -6304,13 +6346,13 @@ function renderMaxStock() {
       // Financials
       (total>0?
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:11px;margin-bottom:4px">'+
-          '<div style="background:#e8f5ef;border-radius:5px;padding:4px 8px">'+
+          '<div style="background:#e3f6ee;border-radius:5px;padding:4px 8px">'+
             '<div style="color:var(--text3)">הכנסה</div>'+
-            '<div style="font-weight:600;color:#2d8a5e">'+Math.round(income).toLocaleString('he-IL')+' ₪</div>'+
+            '<div style="font-weight:600;color:#0b8f63">'+Math.round(income).toLocaleString('he-IL')+' ₪</div>'+
           '</div>'+
           '<div style="background:#fff3e0;border-radius:5px;padding:4px 8px">'+
             '<div style="color:var(--text3)">תקציב שכירות</div>'+
-            '<div style="font-weight:600;color:#e8a030">עד '+Math.round(income*(1-s.minMargin/100)-utilities).toLocaleString('he-IL')+' ₪</div>'+
+            '<div style="font-weight:600;color:#f59e0b">עד '+Math.round(income*(1-s.minMargin/100)-utilities).toLocaleString('he-IL')+' ₪</div>'+
           '</div>'+
         '</div>':'')+
       
@@ -6374,7 +6416,7 @@ function openMsOfferModal(branchId) {
     var net = income - utilities - o.rent;
     var netPct = total>0?Math.round(net/income*100):0;
     var isGood = o.rent <= maxRent;
-    return '<div style="background:'+(isGood?'#e8f5ef':'#fff8f8')+';border:1px solid '+(isGood?'#a8d9be':'#f0c0bb')+';border-radius:8px;padding:10px 12px;margin-bottom:8px">'+
+    return '<div style="background:'+(isGood?'#e3f6ee':'#fff8f8')+';border:1px solid '+(isGood?'#9fdcc0':'#f3b8b8')+';border-radius:8px;padding:10px 12px;margin-bottom:8px">'+
       '<div style="display:flex;justify-content:space-between;align-items:flex-start">'+
         '<div style="flex:1">'+
           '<div style="font-size:13px;font-weight:600">'+o.address+'</div>'+
@@ -6383,9 +6425,9 @@ function openMsOfferModal(branchId) {
             (o.notes||'')+
           '</div>'+
           '<div style="display:flex;gap:12px;margin-top:6px;font-size:12px">'+
-            '<span>שכירות: <strong style="color:#b85a50">'+o.rent.toLocaleString('he-IL')+' ₪</strong></span>'+
-            '<span>רווח: <strong style="color:'+(net>=0?'#2d8a5e':'#b85a50')+'">'+net.toLocaleString('he-IL')+' ₪ ('+netPct+'%)</strong></span>'+
-            (isGood?'<span style="color:#2d8a5e">✅ בתקציב</span>':'<span style="color:#b85a50">❌ יקר מדי</span>')+
+            '<span>שכירות: <strong style="color:#d63a3a">'+o.rent.toLocaleString('he-IL')+' ₪</strong></span>'+
+            '<span>רווח: <strong style="color:'+(net>=0?'#0b8f63':'#d63a3a')+'">'+net.toLocaleString('he-IL')+' ₪ ('+netPct+'%)</strong></span>'+
+            (isGood?'<span style="color:#0b8f63">✅ בתקציב</span>':'<span style="color:#d63a3a">❌ יקר מדי</span>')+
           '</div>'+
         '</div>'+
         '<button onclick="deleteMsOffer('+o.id+')" class="btn btn-sm btn-danger" style="flex-shrink:0">מחק</button>'+
@@ -6393,9 +6435,9 @@ function openMsOfferModal(branchId) {
     '</div>';
   }).join('') : '<div style="color:var(--text3);font-size:13px;padding:8px 0">אין הצעות עדיין</div>';
 
-  modal.innerHTML = '<div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:500px;border:1px solid #e0ddd8;margin:auto">'+
+  modal.innerHTML = '<div style="background:#fff;border-radius:12px;padding:20px;width:100%;max-width:500px;border:1px solid #d8deea;margin:auto">'+
     '<div style="font-size:15px;font-weight:600;margin-bottom:4px">🏠 הצעות דירה — '+(b?b.name:'')+'</div>'+
-    '<div style="font-size:12px;color:var(--text3);margin-bottom:14px">תקציב מקסימלי: <strong style="color:#b85a50">'+maxRent.toLocaleString('he-IL')+' ₪</strong> לחודש (לכלל העובדים)</div>'+
+    '<div style="font-size:12px;color:var(--text3);margin-bottom:14px">תקציב מקסימלי: <strong style="color:#d63a3a">'+maxRent.toLocaleString('he-IL')+' ₪</strong> לחודש (לכלל העובדים)</div>'+
     
     offersHtml+
     
@@ -6403,24 +6445,24 @@ function openMsOfferModal(branchId) {
       '<div style="font-size:13px;font-weight:600;margin-bottom:10px">+ הצעה חדשה</div>'+
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">'+
         '<div class="form-group" style="grid-column:1/-1"><label>כתובת הנכס *</label>'+
-          '<input id="mso-address" placeholder="רחוב, מספר, עיר" style="width:100%;background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>'+
+          '<input id="mso-address" placeholder="רחוב, מספר, עיר" style="width:100%;background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>'+
         '<div class="form-group"><label>שכירות חודשית ₪ *</label>'+
           '<input type="number" id="mso-rent" placeholder="0" onchange="msoCalc('+total+','+income+','+utilities+')" '+
-          'style="width:100%;background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>'+
+          'style="width:100%;background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>'+
         '<div class="form-group"><label>מרחק מהסניף ק"מ</label>'+
           '<input type="number" id="mso-distance" placeholder="0.0" step="0.1" '+
-          'style="width:100%;background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>'+
+          'style="width:100%;background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>'+
         '<div class="form-group"><label>מספר חדרים</label>'+
           '<input type="number" id="mso-rooms" placeholder="3" '+
-          'style="width:100%;background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>'+
+          'style="width:100%;background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>'+
       '</div>'+
-      '<div id="mso-calc" style="background:#f5f3ef;border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:10px;min-height:36px"></div>'+
+      '<div id="mso-calc" style="background:#f1f4f9;border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:10px;min-height:36px"></div>'+
       '<div class="form-group" style="margin-bottom:10px"><label>הערות</label>'+
         '<input id="mso-notes" placeholder="קומה, חניה, מצב הדירה..." '+
-        'style="width:100%;background:#f5f3ef;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>'+
+        'style="width:100%;background:#f1f4f9;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;box-sizing:border-box"></div>'+
       '<div style="display:flex;gap:8px">'+
         '<button onclick="saveMsOffer('+branchId+','+income+','+utilities+')" '+
-          'style="flex:1;padding:9px;background:#2d2a26;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">💾 הוסף הצעה</button>'+
+          'style="flex:1;padding:9px;background:#101936;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">💾 הוסף הצעה</button>'+
         '<button onclick="closeMsOfferModal()" '+
           'style="padding:9px 16px;background:transparent;border:1px solid #ddd;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit">סגור</button>'+
       '</div>'+
@@ -6437,7 +6479,7 @@ function msoCalc(total, income, utilities) {
   if(!rent) { document.getElementById('mso-calc').innerHTML=''; return; }
   var net = income - utilities - rent;
   var pct = total>0?Math.round(net/income*100):0;
-  var color = net>=0?'#2d8a5e':'#b85a50';
+  var color = net>=0?'#0b8f63':'#d63a3a';
   document.getElementById('mso-calc').innerHTML =
     'רווח: <strong style="color:'+color+'">'+net.toLocaleString('he-IL')+' ₪ ('+pct+'%)</strong>'+
     (net<0?' ⚠️ הפסד — חפש דירה זולה יותר':pct<10?' ⚠️ מרווח נמוך':' ✅ רווחי');
@@ -6503,7 +6545,7 @@ function msBranchCalc() {
   
   document.getElementById('ms-b-calc').innerHTML =
     '<div style="font-weight:600;margin-bottom:6px">סה"כ '+total+' עובדים — הכנסה '+Math.round(income).toLocaleString('he-IL')+' ₪</div>'+
-    '<div style="color:#b85a50;margin-bottom:6px">תקציב שכירות מקסימלי ('+s.minMargin+'% רווח): '+Math.round(maxRent).toLocaleString('he-IL')+' ₪</div>'+
+    '<div style="color:#d63a3a;margin-bottom:6px">תקציב שכירות מקסימלי ('+s.minMargin+'% רווח): '+Math.round(maxRent).toLocaleString('he-IL')+' ₪</div>'+
     '<div style="display:flex;flex-direction:column;gap:3px">'+
       groups.map(function(g){return '<div style="font-size:12px;color:#555">• '+g+'</div>';}).join('')+
     '</div>';
